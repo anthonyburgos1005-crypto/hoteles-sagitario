@@ -27,9 +27,13 @@ La portada usa dos encuadres propios en `src/assets/portada`: `ancha.jpg` (compu
 No ejecutes `npm run fotos` después: volvería a crear las fotos a partir de los archivos originales de `fuentes`.
 
 ## Publicar
-1. Completa `dominio` en `hotel.js` y ejecuta `npm run build`. Con el dominio se activan el sitemap, la dirección canónica y la imagen para compartir.
-2. Sube todo el contenido de `dist` al hosting.
-3. Registra el sitio en Google Search Console.
+La web está en https://anthonyburgos1005-crypto.github.io/hoteles-sagitario/ y se actualiza sola en un par de minutos cada vez que se sube un cambio a GitHub.
+
+### Conectar un dominio propio
+1. En GitHub: Settings → Pages → Custom domain, escribe el dominio y guarda.
+2. Donde compraste el dominio, apunta `www` con un registro CNAME a `anthonyburgos1005-crypto.github.io`.
+3. Cambia `dominio` en `src/config/hotel.js` por el nuevo (`https://www.tudominio.com`) y sube el cambio.
+4. Activa "Enforce HTTPS" en GitHub y registra el sitio en Google Search Console.
 
 ## Conectar un sistema de reservas
 En `hotel.js`, `integraciones.reservasEndpoint` acepta la dirección https que recibirá cada solicitud en JSON. Con `null`, las solicitudes salen por WhatsApp.
