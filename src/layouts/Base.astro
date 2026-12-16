@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/global.css';
+import '../styles/secciones.css';
+import '../styles/entrada.css';
+import { hotel, incluidos, mapa } from '../config/hotel.js';
+const { titulo, descripcion, indexar = true } = Astro.props;
+const base = hotel.dominio?.replace(/\/$/, '');
+const redes = Object.values(hotel.redes).filter(Boolean);
+const limpio = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && (!Array.isArray(v) || v.length)));
+const esquema = limpio({
+  '@context': 'https://schema.org', '@type': 'Hotel', name: hotel.nombre, description: descripcion, url: base, image: base && `${base}/og.jpg`,
+  telephone: hotel.telefonoInternacional, email: hotel.correo, hasMap: mapa.ver, sameAs: redes,
+  checkinTime: hotel.horarios.ingreso, checkoutTime: hotel.horarios.salida,
+  address: { '@type': 'PostalAddress', streetAddress: hotel.direccion.calle, addressLocality: hotel.direccion.ciudad, addressRegion: hotel.direccion.region, postalCode: hotel.direccion.codigoPostal, addressCountry: 'PE' },
+  geo: hotel.coordenadas && { '@type': 'GeoCoordinates', latitude: hotel.coordenadas.lat, longitude: hotel.coordenadas.lng },
+  amenityFeature: ['Alimentación', 'Lavandería', ...incluidos].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+});
+const ga = hotel.integraciones.googleAnalytics;
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    {base && indexar && <link rel="canonical" href={`${base}/`} />}
+    <meta property="og:type" content="website" /><meta property="og:locale" content="es_PE" /><meta property="og:site_name" content={hotel.nombre} />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} />
+    {base && <><meta property="og:url" content={`${base}/`} /><meta property="og:image" content={`${base}/og.jpg`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#151c25" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline define:vars={{ indexar }}>
+      // Antes de pintar: qué perfil ve esta persona y si corresponde mostrar la entrada.
+      const h = document.documentElement, u = (location.search.match(/[?&]para=(\w+)/) || [])[1]; let p; h.classList.add('js');
+      try { p = sessionStorage.getItem('sagitario-perfil'); } catch (e) {}
+      if (u) p = /^empresa/.test(u) ? 'empresa' : 'personal';
+      if (location.hash.length > 1) { if (/^#(empresas|propuesta)$/.test(location.hash)) p = 'empresa'; else if (!p || /^#(nosotros|motivos|reservar)$/.test(location.hash)) p = 'personal'; }
+      else if (indexar) { h.classList.add('entrando'); setTimeout(() => { if (!window.webLista) h.classList.remove('entrando', 'quieta'); }, 7000); }
+      if (p) h.dataset.perfil = p;
+    </script>
+    {indexar && <script type="application/ld+json" is:inline set:html={JSON.stringify(esquema)} />}
+    {ga && <><script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script><script is:inline define:vars={{ ga }}>window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', ga);</script></>}
+  </head>
+  <body><slot /></body>
+</html>

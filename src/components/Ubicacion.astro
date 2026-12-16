@@ -1,0 +1,16 @@
+---
+import { hotel, mapa, wa, mensajes } from '../config/hotel.js';
+const h = hotel.horarios;
+---
+<section class="ubicacion" id="ubicacion">
+  <iframe class="ubicacion__mapa" src={mapa.incrustado} title={`Mapa de ${hotel.nombre} en Google Maps`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="contenedor ubicacion__capa"><div class="ubicacion__tarjeta" data-entra>
+    <h2>Estamos en Moquegua</h2>
+    <address>{hotel.direccion.calle}<br />{hotel.direccion.ciudad}, {hotel.direccion.pais}, {hotel.direccion.codigoPostal}</address>
+    <p><a class="enlace" href={`tel:${hotel.telefonoInternacional}`} data-evento="llamada">{hotel.telefono}</a></p>
+    {hotel.correo && <p><a class="enlace" href={`mailto:${hotel.correo}`}>{hotel.correo}</a></p>}
+    {(h.recepcion || h.ingreso || h.salida) && <dl>{h.recepcion && <div><dt>Recepción</dt><dd>{h.recepcion}</dd></div>}{h.ingreso && <div><dt>Ingreso</dt><dd>desde {h.ingreso}</dd></div>}{h.salida && <div><dt>Salida</dt><dd>hasta {h.salida}</dd></div>}</dl>}
+    <a class="btn" href={mapa.ruta} target="_blank" rel="noopener" data-evento="como_llegar">Cómo llegar</a>
+    <a class="btn btn--tono" href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_ubicacion">Escribir por WhatsApp</a>
+  </div></div>
+</section>

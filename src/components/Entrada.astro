@@ -1,0 +1,39 @@
+---
+// Entrada: se dibuja el logotipo, se enciende su ventana y se pregunta quién visita.
+// La puerta elegida se abre y deja ver la portada de ese perfil.
+import { Image } from 'astro:assets';
+import Foto from './Foto.astro';
+import Muro from './Muro.astro';
+import habitacion from '../assets/portada/ancha.jpg';
+import { hotel } from '../config/hotel.js';
+const sizes = '(max-width: 799px) 100vw, 50vw';
+---
+<div class="entrada" data-entrada role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <Muro tono="noche" />
+  <div class="entrada__marca" data-e-marca>
+    <svg class="entrada__logo" viewBox="-6 -6 1297 430" aria-hidden="true">
+      <g class="entrada__techos">
+        <path pathLength="1" d="M0 418 306 114l93 91-56 59-37-37L115 418Z" />
+        <path pathLength="1" d="M333 418V310L645 0l310 310v108h-78v-76L644 114 413 342v76Z" />
+        <path pathLength="1" d="m888 205 93-91 304 304h-108L984 224l-43 36Z" />
+      </g>
+      <g class="entrada__vidrios" data-e-ventana><path d="M593 217h43v43h-43Z" /><path d="M648 217h43v43h-43Z" /><path d="M648 271h43v43h-43Z" /><path d="M593 271h43v43h-43Z" /></g>
+    </svg>
+    <p class="entrada__nombre"><span class="oculto">{hotel.nombre}</span><span aria-hidden="true">{[...hotel.nombre].map((l) => <i><b>{l === ' ' ? ' ' : l}</b></i>)}</span></p>
+    <p class="entrada__lema" data-e-lema>Hospedaje, alimentación y lavandería en {hotel.ciudad}</p>
+  </div>
+  <div class="entrada__pregunta">
+    <h2 id="entrada-t" data-e-titulo tabindex="-1">¿Cómo nos visitas?</h2>
+    <div class="entrada__puertas">
+      <button type="button" class="puerta" data-elegir-perfil="personal">
+        <Image src={habitacion} alt="" widths={[500, 800, 1200, 1800]} sizes={sizes} quality={78} loading="eager" />
+        <span class="puerta__texto"><strong>Soy huésped</strong><span>Viajo solo, en pareja o en familia</span></span>
+      </button>
+      <button type="button" class="puerta puerta--empresa" data-elegir-perfil="empresa">
+        <Foto nombre="fachada" alt="" sizes={sizes} loading="eager" />
+        <span class="puerta__texto"><strong>Soy empresa</strong><span>Busco alojamiento para mi equipo</span></span>
+      </button>
+    </div>
+  </div>
+  <button type="button" class="entrada__saltar" data-e-saltar>Saltar presentación</button>
+</div>

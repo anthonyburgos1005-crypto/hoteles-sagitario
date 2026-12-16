@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro';
+import Perfil from './Perfil.astro';
+import { hotel, wa, mensajes } from '../config/hotel.js';
+const enlaces = [['nosotros', 'Nosotros', 'personal'], ['empresas', 'Qué ofrecemos', 'empresa'], ['habitaciones', 'Habitaciones'], ['servicios', 'Servicios'], ['galeria', 'Galería', 'personal'], ['estadias', 'Estadías', 'empresa'], ['ubicacion', 'Ubicación']];
+---
+<header class="cabecera" data-cabecera>
+  <a class="marca" href="#inicio" aria-label={`${hotel.nombre}, ir al inicio`}><Logo class="marca__logo" /><span>{hotel.nombre}</span></a>
+  <nav class="nav" aria-label="Principal">
+    {enlaces.map(([id, t, para]) => <a href={`#${id}`} data-nav={id} data-para={para}>{t}</a>)}
+  </nav>
+  <Perfil />
+  <a class="btn btn--claro btn--chico cabecera__reservar" href="#reservar"><span data-para="personal">Reservar</span><span data-para="empresa">Pedir propuesta</span></a>
+  <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" data-menu-boton><span></span><span></span><i class="oculto">Abrir menú</i></button>
+</header>
+<div class="menu" id="menu" data-menu inert>
+  <nav aria-label="Menú móvil">{[...enlaces, ['reservar', 'Reservar', 'personal'], ['propuesta', 'Pedir propuesta', 'empresa']].map(([id, t, para]) => <a href={`#${id}`} data-para={para}>{t}</a>)}</nav>
+  <div class="menu__pie"><Perfil /><p>{hotel.direccion.calle}, {hotel.ciudad}</p><a class="btn btn--bronce" href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_menu">Escribir al {hotel.telefono}</a></div>
+</div>

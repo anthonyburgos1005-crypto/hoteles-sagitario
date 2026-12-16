@@ -1,0 +1,7 @@
+---
+import { testimonios } from '../config/hotel.js';
+---
+{testimonios.length > 0 && (
+  <section class="testimonios seccion"><div class="contenedor"><h2 data-titulo>Lo que cuentan nuestros huéspedes</h2>
+    <div class="testimonios__lista">{testimonios.map((t) => <blockquote data-entra><p>{t.texto}</p><footer><strong>{t.nombre}</strong> {t.detalle}</footer></blockquote>)}</div></div></section>
+)}

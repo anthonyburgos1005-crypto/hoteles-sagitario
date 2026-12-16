@@ -1,0 +1,13 @@
+---
+// Fotografía que se amplía en el visor. "grupo" reúne las que se recorren juntas.
+import Foto from './Foto.astro';
+import { getImage } from 'astro:assets';
+import { textoFotos } from '../config/hotel.js';
+const fotos = import.meta.glob('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
+const { nombre, grupo, sizes, class: clase, parallax = false, style } = Astro.props;
+const img = Object.entries(fotos).find(([k]) => k.split('/').pop().replace(/\.\w+$/, '') === nombre)[1].default;
+const grande = await getImage({ src: img, width: img.width, quality: 84 });
+---
+<a class:list={['foto', clase]} style={style} href={grande.src} data-visor={grupo} data-titulo={textoFotos[nombre]} data-ancho={img.width} data-alto={img.height} aria-label={`Ampliar: ${textoFotos[nombre]}`} data-cortina>
+  <Foto nombre={nombre} sizes={sizes} alt="" data-parallax={parallax ? '' : undefined} />
+</a>

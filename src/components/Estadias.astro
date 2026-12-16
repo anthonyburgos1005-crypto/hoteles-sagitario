@@ -1,0 +1,26 @@
+---
+import Muro from './Muro.astro';
+import BotonFoto from './BotonFoto.astro';
+const opciones = [['Una noche', 1, 'personal'], ['Fin de semana', 2, 'personal', true], ['Una semana', 7], ['Turno 14 × 7', 14, 'empresa', true], ['Quince días', 15, 'personal'], ['Turno 20 × 10', 20, 'empresa'], ['Un mes', 30]];
+---
+<section class="estadias" id="estadias">
+  <Muro tono="claro" />
+  <div class="estadias__marco">
+    <BotonFoto nombre="detalle-cama" grupo="estadias" class="estadias__foto" sizes="(max-width: 899px) 100vw, 46vw" parallax />
+    <div class="estadias__texto">
+      <h2 data-titulo data-para="personal">¿Cuántas noches te quedas?</h2><h2 data-titulo data-para="empresa">¿Cuántas noches se quedan?</h2>
+      <p data-entra><span data-para="personal">Una escapada de fin de semana o unas vacaciones largas. Mientras más te quedas, más ayuda tener la comida y la ropa limpia en el mismo lugar.</span><span data-para="empresa">Una semana de obra, un turno completo o un mes de proyecto. Mientras más larga la estadía, más ayuda tener la comida y la ropa limpia en el mismo lugar.</span></p>
+      <form class="turnos" data-turnos data-entra>
+        <fieldset><legend class="oculto">Duración de la estadía</legend>
+          <div class="turnos__opciones">{opciones.map(([t, n, para, base]) => <label data-para={para}><input type="radio" name="turno" value={n} checked={n === 2} data-base={base ? '' : undefined} /><span>{t}</span></label>)}</div>
+        </fieldset>
+        <div class="turnos__fila">
+          <label for="t-noches"><output data-t-numero>2</output> <span data-t-palabra>noches</span></label>
+          <input id="t-noches" type="range" min="1" max="30" value="2" data-t-noches />
+        </div>
+        <div class="turnos__fechas"><div class="campo"><label for="t-ingreso">Llegada</label><input id="t-ingreso" type="date" data-t-ingreso /></div><p>Salida: <strong data-t-salida>elige tu llegada</strong></p></div>
+        <div class="acciones"><a class="btn" href="#reservar" data-t-whatsapp target="_blank" rel="noopener" data-evento="whatsapp_estadia">Consultar tarifa por 2 noches</a><a class="enlace" href="#reservar" data-t-pasar>Pasar al formulario</a></div>
+      </form>
+    </div>
+  </div>
+</section>

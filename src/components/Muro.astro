@@ -1,0 +1,8 @@
+---
+// Muro de fondo que acompaña el desplazamiento. tono: claro | noche | caoba.
+// En "noche" la luz de la ventana se enciende al llegar a la sección.
+import Fondo from './Fondo.astro';
+const { tono = 'claro' } = Astro.props;
+const sizes = '(max-aspect-ratio: 16/10) 160vh, 100vw';
+---
+<div class={`muro muro--${tono}`} aria-hidden="true" data-muro><div class="muro__fijo"><Fondo nombre={tono === 'noche' ? 'penumbra' : tono} sizes={sizes} calidad={76} />{tono === 'noche' && <Fondo nombre="noche" class="muro__luz" sizes={sizes} calidad={76} />}</div></div>

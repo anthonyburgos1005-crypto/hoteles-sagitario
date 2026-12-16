@@ -1,0 +1,49 @@
+---
+import Muro from './Muro.astro';
+import Campo from './Campo.astro';
+import Foto from './Foto.astro';
+import { habitaciones } from '../config/hotel.js';
+const numeros = (n, uno, varios) => Array.from({ length: n }, (_, i) => ({ valor: String(i + 1), texto: `${i + 1} ${i ? varios : uno}` }));
+const si = ['No', 'Sí', 'Quiero más información'];
+---
+<section class="reservar seccion" id="reservar" data-para="personal">
+  <Muro tono="claro" />
+  <div class="contenedor">
+    <div class="reservar__cabeza"><h2 data-titulo>Consulta tu habitación</h2><p data-entra>Cuéntanos cuándo llegas y qué necesitas. Es una solicitud de disponibilidad: el hotel te responde por WhatsApp para confirmarla.</p></div>
+    <div class="reservar__marco">
+      <form class="formulario" data-formulario="reserva" novalidate data-entra>
+        <fieldset><legend>Tu estadía</legend>
+          <Campo etiqueta="Fecha de ingreso" nombre="ingreso" tipo="date" />
+          <Campo etiqueta="Fecha de salida" nombre="salida" tipo="date" />
+          <Campo etiqueta="Huéspedes" nombre="huespedes" tipo="number" min="1" max="100" value="1" inputmode="numeric" />
+          <Campo etiqueta="Habitaciones" nombre="habitaciones" tipo="number" min="1" max="50" value="1" inputmode="numeric" />
+          <Campo etiqueta="Habitación de interés" nombre="tipo" opciones={['Aún no lo sé', ...habitaciones.map((h) => h.nombre)]} ancho="todo" />
+        </fieldset>
+        <fieldset class="formulario__motivo"><legend>Motivo del viaje</legend>
+          <div class="pastillas">{['Turismo', 'Trabajo', 'Negocios', 'Otro'].map((m, i) => <label><input type="radio" name="motivo" value={m} checked={!i} /><span>{m}</span></label>)}</div>
+          <Campo etiqueta="¿Necesitas alimentación?" nombre="alimentacion" opciones={si} />
+          <Campo etiqueta="¿Necesitas lavandería?" nombre="lavanderia" opciones={si} />
+        </fieldset>
+        <fieldset><legend>Tus datos</legend>
+          <Campo etiqueta="Nombre completo" nombre="nombre" autocomplete="name" ancho="todo" />
+          <Campo etiqueta="Celular" nombre="celular" tipo="tel" autocomplete="tel" inputmode="tel" />
+          <Campo etiqueta="Correo" nombre="correo" tipo="email" autocomplete="email" opcional />
+          <Campo etiqueta="Comentarios" nombre="comentarios" tipo="area" opcional ancho="todo" />
+        </fieldset>
+        <button class="btn formulario__enviar" type="submit">Enviar solicitud por WhatsApp</button>
+        <p class="formulario__estado" data-estado role="status"></p>
+        <p class="formulario__nota">Tus datos solo se usan para escribir el mensaje. Esta página no los guarda.</p>
+      </form>
+      <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen>
+        <div class="resumen__fotos">{habitaciones.map((h, i) => <div class:list={{ activa: i === 0 }} data-foto-tipo={h.nombre}><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}</div>
+        <p class="resumen__noches"><strong data-r="noches"></strong><span data-r="noches-texto">Elige tus fechas</span></p>
+        <dl>
+          <div><dt>Ingreso</dt><dd data-r="ingreso">Por elegir</dd></div><div><dt>Salida</dt><dd data-r="salida">Por elegir</dd></div>
+          <div><dt>Para</dt><dd data-r="personas">1 huésped, 1 habitación</dd></div><div><dt>Habitación</dt><dd data-r="tipo">Aún no lo sé</dd></div>
+          <div><dt>Motivo</dt><dd data-r="motivo">Turismo</dd></div><div><dt>Servicios</dt><dd data-r="servicios">Solo hospedaje</dd></div>
+        </dl>
+        <p class="resumen__estado">Pendiente de confirmación del hotel. No se realiza ningún cobro en esta página.</p>
+      </aside>
+    </div>
+  </div>
+</section>

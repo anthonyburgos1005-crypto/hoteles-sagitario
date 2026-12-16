@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { textoFotos } from '../config/hotel.js';
+const fotos = import.meta.glob('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
+const { nombre, alt = textoFotos[nombre] ?? '', sizes = '100vw', prioridad = false, anchos = [400, 700, 1100, 1600, 2100], ...resto } = Astro.props;
+const clave = Object.keys(fotos).find((k) => k.split('/').pop().replace(/\.\w+$/, '') === nombre);
+if (!clave) throw new Error(`No existe la foto "${nombre}" en src/assets/fotos`);
+const img = fotos[clave].default;
+const widths = [...new Set([...anchos.filter((w) => w < img.width), img.width])];
+---
+<Image src={img} alt={alt} widths={widths} sizes={sizes} quality={78} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} decoding="async" {...resto} />

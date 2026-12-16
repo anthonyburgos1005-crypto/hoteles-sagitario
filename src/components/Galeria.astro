@@ -1,0 +1,17 @@
+---
+import Muro from './Muro.astro';
+import BotonFoto from './BotonFoto.astro';
+import { galeria } from '../config/hotel.js';
+---
+<section class="galeria seccion" id="galeria">
+  <Muro tono="noche" />
+  <div class="contenedor"><h2 data-titulo>Así se ve el hotel</h2>
+    <div class="galeria__muro">{galeria.map((fila) => <div class="fila">{fila.map(([f, a]) => <BotonFoto nombre={f} grupo="galeria" class="g" style={`--a:${a}`} sizes={`(max-width: 799px) 92vw, ${Math.round((a / fila.reduce((s, x) => s + x[1], 0)) * 92)}vw`} />)}</div>)}</div>
+  </div>
+</section>
+<dialog class="visor" data-visor-dialogo aria-label="Fotografía ampliada">
+  <figure><img alt="" data-visor-img /><figcaption><span data-visor-titulo></span><span data-visor-cuenta></span></figcaption></figure>
+  <button type="button" class="visor__b visor__b--cerrar" data-visor-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+  <button type="button" class="visor__b visor__b--ant" data-visor-ant aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button>
+  <button type="button" class="visor__b visor__b--sig" data-visor-sig aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg></button>
+</dialog>

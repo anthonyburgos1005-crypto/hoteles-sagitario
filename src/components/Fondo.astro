@@ -1,0 +1,9 @@
+---
+// Imágenes referenciales de src/assets/fondos (generadas en herramientas/bodegones).
+import { Image } from 'astro:assets';
+const fondos = import.meta.glob('../assets/fondos/*.jpg', { eager: true });
+const { nombre, alt = '', sizes = '100vw', calidad = 72, ...resto } = Astro.props;
+const img = Object.entries(fondos).find(([k]) => k.endsWith(`/${nombre}.jpg`))[1].default;
+const widths = [...new Set([640, 1000, 1500, 2200].filter((w) => w < img.width).concat(img.width))];
+---
+<Image src={img} alt={alt} widths={widths} sizes={sizes} quality={calidad} loading="lazy" decoding="async" {...resto} />

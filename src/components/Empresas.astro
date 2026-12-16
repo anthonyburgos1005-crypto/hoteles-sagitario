@@ -1,0 +1,19 @@
+---
+import BotonFoto from './BotonFoto.astro';
+import Muro from './Muro.astro';
+const ventajas = [
+  ['Grupos y cuadrillas', 'Una sola solicitud para todo el equipo, con el número de personas y las fechas de cada ingreso.'],
+  ['Tarifa corporativa', 'Una propuesta según la cantidad de trabajadores y la duración del proyecto.'],
+  ['Estadías prolongadas', 'Semanas completas, rotaciones y renovaciones, sujetas a disponibilidad.'],
+  ['Alimentación y lavandería', 'Indica si las requieren y te informamos las modalidades para tu grupo.'],
+];
+---
+<section class="empresas seccion" id="empresas" data-para="empresa">
+  <Muro tono="claro" />
+  <div class="contenedor empresas__marco">
+    <h2 data-titulo>Un pendiente menos para tu empresa</h2>
+    <p class="frase" data-entra>Recibimos a ingenieros, técnicos, supervisores y operarios que llegan a la región por minería, obras o servicios. Tú diriges el proyecto; nosotros nos ocupamos del hospedaje.</p>
+    <BotonFoto nombre="habitacion-dos-camas" grupo="empresas" class="empresas__foto" sizes="(max-width: 899px) 92vw, 44vw" parallax />
+    <ul class="ventajas">{ventajas.map(([t, d]) => <li data-entra><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Entrada from '../components/Entrada.astro';
+import Propuesta from '../components/Propuesta.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Portada from '../components/Portada.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Motivos from '../components/Motivos.astro';
+import Habitaciones from '../components/Habitaciones.astro';
+import Servicios from '../components/Servicios.astro';
+import Empresas from '../components/Empresas.astro';
+import Estadias from '../components/Estadias.astro';
+import Galeria from '../components/Galeria.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Reservar from '../components/Reservar.astro';
+import Pie from '../components/Pie.astro';
+import { hotel } from '../config/hotel.js';
+---
+<Base titulo="Hoteles Sagitario | Hotel en Moquegua con alimentación y lavandería" descripcion="Hotel en Moquegua, Calle Libertad 676. Habitaciones cómodas, alimentación y lavandería para viajeros, familias, trabajadores y empresas. Consulta por WhatsApp.">
+  <Entrada />
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <Cabecera />
+  <main id="contenido">
+    <Portada /><Nosotros /><Empresas /><Habitaciones /><Servicios /><Motivos /><Galeria /><Estadias /><Testimonios /><Ubicacion /><Preguntas /><Reservar /><Propuesta />
+  </main>
+  <Pie />
+  <script is:inline type="application/json" id="datos-hotel" set:html={JSON.stringify({ whatsapp: hotel.whatsapp, endpoint: hotel.integraciones.reservasEndpoint })} />
+  <script>import '../scripts/principal.js';</script>
+</Base>

@@ -1,0 +1,105 @@
+/* ── Perfiles: lo que lleva data-para solo se ve en ese recorrido ── */
+html[data-perfil=personal] [data-para=empresa], html[data-perfil=empresa] [data-para=personal], html.js:not([data-perfil]) [data-para=empresa] { display: none !important; }
+
+/* ── Muros: pared de hotel iluminada que acompaña el desplazamiento ── */
+:is(main > section, .portada, .pie, .entrada):has(> .muro) { position: relative; isolation: isolate; overflow: clip; }
+.muro { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.muro__fijo { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.muro__fijo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+.muro__fijo::after { content: ''; position: absolute; inset: 0; }
+.muro--claro { background: #e6e5e2; }
+.muro--claro .muro__fijo::after { background: #f5f6f68c; }
+.muro--noche { background: #232b36; }
+.pie .muro__fijo::after { background: #11161d73; }
+.muro--caoba { background: #2a1a14; }
+.muro--caoba .muro__fijo::after { background: linear-gradient(90deg, #1d100ab3, #1d100a33 70%); }
+.muro__luz { opacity: 0; transition: opacity 2.2s cubic-bezier(.3, 0, .2, 1); }
+.encendido .muro__luz, html:not(.js) .muro__luz { opacity: 1; }
+
+/* ── Entrada ── */
+.entrada { display: none; }
+html.entrando .entrada { position: fixed; z-index: 90; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(20px, 3.6vh, 40px); padding: clamp(24px, 4.4vh, 48px) var(--borde) clamp(20px, 3.6vh, 40px); background: #232b36; color: #fff; overflow-y: auto; overscroll-behavior: contain; will-change: clip-path; }
+.entrada > .muro { position: fixed; }
+.entrada__marca { justify-self: center; display: grid; justify-items: center; text-align: center; visibility: hidden; }
+.entrada__logo { width: clamp(140px, 15vh, 190px); overflow: visible; }
+.entrada__techos { fill: #fff; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.entrada__vidrios { fill: var(--luz); }
+.encendido ~ .entrada__marca .entrada__vidrios { filter: drop-shadow(0 0 22px #ffc56fb3); }
+.entrada__nombre { margin-top: 14px; font-size: clamp(1.5rem, 3.3vh, 2.1rem); font-weight: 340; font-stretch: 106%; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+.entrada__nombre i { display: inline-block; overflow: clip; padding-bottom: .16em; margin-bottom: -.16em; font-style: normal; vertical-align: top; }
+.entrada__nombre b { display: inline-block; font-weight: inherit; white-space: pre; }
+.entrada__lema { margin-top: 4px; font-size: .9375rem; color: #dfe4e8; }
+.entrada__pregunta { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 2.8vh, 30px); visibility: hidden; }
+.lista .entrada__pregunta { visibility: visible; }
+.entrada__pregunta h2 { text-align: center; font-size: min(clamp(2rem, 5.4vh, 3.6rem), 8.6vw); }
+.entrada__pregunta h2:focus { outline: none; }
+.entrada__puertas { display: grid; gap: clamp(10px, 1.2vw, 20px); grid-auto-rows: minmax(168px, 1fr); }
+.puerta { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; padding: clamp(18px, 2.4vw, 38px); border: 0; background: var(--noche); color: #fff; text-align: left; overflow: hidden; cursor: pointer; }
+.puerta img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transition: scale 1.6s var(--fuera); }
+.puerta--empresa img { object-position: 30% 62%; }
+.puerta::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #11161deb, #11161d8c 34%, #11161d14 72%); transition: opacity .6s; }
+.puerta__texto { display: grid; gap: 4px; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.4; }
+.puerta strong { font-size: clamp(1.75rem, 3.1vw, 3.2rem); font-weight: 320; font-stretch: 104%; letter-spacing: -.034em; line-height: 1.1; transition: color .4s; }
+.puerta:focus-visible { outline: 4px solid var(--luz); outline-offset: -4px; }
+@media (hover: hover) { .puerta:hover img { scale: 1.045; } .puerta:hover strong { color: var(--luz); } .entrada__puertas:has(.puerta:hover) .puerta:not(:hover)::after { background: #11161da6; } }
+.entrada__saltar { position: absolute; right: var(--borde); bottom: 24px; min-height: 44px; padding: 8px 0; border: 0; background: none; color: #fff; font-size: var(--t-chico); text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.entrada :focus-visible { outline-color: var(--luz); }
+.entrada.breve { place-content: center; grid-template-rows: auto; }
+.entrada.breve .entrada__pregunta { display: none; }
+.entrada.breve .entrada__logo { width: clamp(190px, 26vh, 290px); }
+.entrada.breve .entrada__nombre { font-size: clamp(2rem, 5.6vh, 3.4rem); margin-top: 22px; }
+@media (min-width: 800px) { .entrada__puertas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 799px) and (orientation: landscape) { .entrada__puertas { grid-template-columns: 1fr 1fr; } }
+@media (max-height: 520px) { .entrada:not(.breve) .entrada__marca { display: none; } html.entrando .entrada:not(.breve) { grid-template-rows: minmax(0, 1fr); } }
+
+/* ── Selector de perfil ── */
+.perfil { display: inline-flex; gap: 2px; padding: 3px; background: #ffffff24; color: #fff; font-size: var(--t-chico); font-weight: 520; }
+.perfil button { min-height: 38px; padding: 6px 14px; border: 0; background: none; cursor: pointer; transition: background-color .3s, color .3s; }
+.perfil button:hover { background: #ffffff1f; }
+.perfil button[aria-pressed=true] { background: var(--bronce); color: var(--noche); cursor: default; }
+.cabecera .perfil { display: none; }
+html:not(.js) .perfil, html:not(.js) .pie__perfil { display: none; }
+.menu__pie .perfil { display: flex; margin-bottom: 20px; }
+.menu__pie .perfil button { flex: 1; min-height: 46px; }
+.pie__perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 40px; }
+.pie__perfil .perfil button { min-height: 44px; }
+@media (min-width: 1240px) { .cabecera .perfil { display: inline-flex; } }
+
+/* ── Portada de empresas ── */
+.portada--empresa { justify-content: space-between; gap: clamp(24px, 4vh, 48px); }
+.portada__dos { flex: 1; display: grid; gap: clamp(22px, 3.4vh, 40px) clamp(32px, 5vw, 90px); min-height: 0; }
+.portada--empresa .portada__texto { display: block; padding: 0; }
+.portada--empresa h1 { font-size: clamp(2.3rem, 4.7vw, 5.4rem); }
+.portada--empresa .portada__texto p { margin-top: clamp(16px, 2vw, 30px); }
+.portada__marco { position: relative; overflow: hidden; background: var(--pizarra); min-height: 220px; }
+.portada__marco img { position: absolute; inset: 0; width: 100%; height: 112%; object-fit: cover; object-position: 22% 60%; }
+.portada--empresa .barra { margin-top: 0; }
+@media (min-width: 900px) {
+  .portada__dos { grid-template-columns: minmax(0, 1fr) 35vw; padding-top: 100px; }
+  .portada--empresa .portada__texto { align-self: center; }
+}
+@media (max-width: 899px) { .portada__dos { grid-template-rows: minmax(220px, 1fr) auto; } .portada__marco { order: -1; margin-inline: calc(var(--margen) * -1); } .portada__marco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #11161dcc, #11161d00 40%); } }
+
+/* ── Qué ofrecemos a las empresas ── */
+.empresas__marco { display: grid; gap: clamp(26px, 3vw, 48px) clamp(32px, 7vw, 130px); }
+.empresas__foto { aspect-ratio: 4 / 3; }
+.empresas__foto img { object-position: 42% 50%; }
+.ventajas { display: grid; gap: 30px clamp(28px, 3vw, 56px); }
+.ventajas p { margin-top: 8px; max-width: 30em; color: #37424d; }
+@media (min-width: 560px) { .ventajas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .empresas__marco { grid-template-columns: 6fr 5fr; grid-template-rows: auto auto 1fr; }
+  .empresas__marco h2 { max-width: 12em; }
+  .empresas__foto { grid-column: 2; grid-row: 1 / 4; aspect-ratio: auto; min-height: min(44vw, 780px); }
+  .ventajas { align-self: end; padding-top: 32px; }
+}
+
+/* ── Propuesta ── */
+.propuesta { color: #fff; }
+.propuesta__marco { display: grid; gap: 40px clamp(32px, 7vw, 130px); }
+.propuesta .frase { margin: 24px 0 34px; }
+@media (min-width: 900px) { .propuesta__marco { grid-template-columns: 5fr 6fr; } .propuesta__texto { position: sticky; top: 120px; align-self: start; } }
+
+/* Pantallas muy bajas y navegadores sin JavaScript */
+@media (max-height: 640px) and (max-width: 799px) and (orientation: portrait) { .entrada:not(.breve) .entrada__lema { display: none; } .entrada__puertas { grid-auto-rows: minmax(140px, 1fr); } }
+html:not(.js) span[data-para=empresa] { display: none; }

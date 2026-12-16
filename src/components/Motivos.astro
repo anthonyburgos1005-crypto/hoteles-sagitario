@@ -1,0 +1,17 @@
+---
+import Muro from './Muro.astro';
+// "¿Qué te trae a Moquegua?": cada motivo lleva al formulario ya marcado.
+const motivos = [
+  { id: 'paseo', t: 'Un paseo', m: 'Turismo', d: 'Sales temprano a recorrer el valle y vuelves sin apuro. Aquí te esperan una buena cama y el desayuno para empezar de nuevo.', b: 'Consultar para mi viaje' },
+  { id: 'trabajo', t: 'El trabajo', m: 'Trabajo', d: 'Termina la jornada y lo único que falta es descansar. Con alimentación y lavandería en el hotel, el resto del día es tuyo.', b: 'Consultar para mi trabajo' },
+  { id: 'familia', t: 'La familia', m: 'Otro', d: 'Una visita, una celebración o unos días juntos. Hay habitaciones con una y con dos camas para acomodar a los tuyos.', b: 'Consultar para mi familia' },
+];
+---
+<section class="motivos" id="motivos" data-para="personal" data-motivos aria-labelledby="motivos-t">
+  <Muro tono="caoba" />
+  <div class="contenedor motivos__cuerpo">
+    <h2 id="motivos-t" data-titulo>¿Qué te trae a Moquegua?</h2>
+    <div class="motivos__lista" role="tablist" aria-labelledby="motivos-t" data-entra>{motivos.map((m, i) => <button type="button" role="tab" id={`tab-${m.id}`} aria-controls={`panel-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={m.id}>{m.t}</button>)}</div>
+    <div class="motivos__paneles" data-entra>{motivos.map((m, i) => <div role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`tab-${m.id}`} class:list={['motivos__panel', { activo: i === 0 }]} inert={i !== 0}><p>{m.d}</p><a class="btn btn--bronce" href="#reservar" data-motivo={m.m} data-evento={`cta_motivo_${m.id}`}>{m.b}</a></div>)}</div>
+  </div>
+</section>

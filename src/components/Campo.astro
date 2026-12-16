@@ -1,0 +1,15 @@
+---
+const { etiqueta, nombre, tipo = 'text', opcional = false, opciones, prefijo = 'r', ancho, ayuda, ...resto } = Astro.props;
+const id = `${prefijo}-${nombre}`;
+---
+<div class:list={['campo', ancho && `campo--${ancho}`]}>
+  <label for={id}>{etiqueta}{opcional && <small> (opcional)</small>}</label>
+  {opciones ? (
+    <select id={id} name={nombre} required={!opcional} aria-describedby={`${id}-error`} {...resto}>{opciones.map((o) => <option value={o.valor ?? o}>{o.texto ?? o}</option>)}</select>
+  ) : tipo === 'area' ? (
+    <textarea id={id} name={nombre} rows="3" required={!opcional} maxlength="600" {...resto}></textarea>
+  ) : (
+    <input id={id} name={nombre} type={tipo} required={!opcional} aria-describedby={`${id}-error`} {...resto} />
+  )}
+  <p class="campo__error" id={`${id}-error`} aria-live="polite"></p>
+</div>

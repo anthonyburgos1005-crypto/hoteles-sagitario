@@ -1,0 +1,45 @@
+---
+// Dos portadas, una por perfil. Ambas terminan en la barra que lleva las fechas al formulario.
+import { getImage } from 'astro:assets';
+import ancha from '../assets/portada/ancha.jpg';
+import alta from '../assets/portada/alta.jpg';
+import Foto from './Foto.astro';
+import Muro from './Muro.astro';
+import { textoFotos } from '../config/hotel.js';
+const a = await getImage({ src: ancha, widths: [1100, 1600, 2200, 2880], width: 1600, quality: 80 });
+const v = await getImage({ src: alta, widths: [500, 800, 1100, 1330], width: 800, quality: 78 });
+---
+<div id="inicio">
+  <section class="portada portada--personal" data-para="personal" aria-label="Inicio">
+    <div class="portada__foto" data-portada-foto>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset={v.srcSet.attribute} sizes="100vw" width={alta.width} height={alta.height} />
+        <img src={a.src} srcset={a.srcSet.attribute} sizes="(max-aspect-ratio: 7/4) 200vh, 112vw" width={ancha.width} height={ancha.height} alt={textoFotos['habitacion-cama-grande']} fetchpriority="high" data-portada-img />
+      </picture>
+    </div>
+    <div class="portada__texto contenedor">
+      <h1><span class="linea"><span>Tu descanso también </span></span><span class="linea"><span>forma parte del viaje</span></span></h1>
+      <p data-sube>Habitaciones cómodas, alimentación y lavandería en Moquegua, para disfrutar la ciudad y dormir bien.</p>
+    </div>
+    <form class="barra contenedor" data-barra="reserva" novalidate><div class="barra__caja" data-sube>
+      <label>Llegada<input type="date" name="ingreso" /></label><label>Salida<input type="date" name="salida" /></label>
+      <label>Huéspedes<input type="number" name="huespedes" min="1" max="100" value="1" inputmode="numeric" /></label>
+      <button class="btn" type="submit" data-evento="cta_disponibilidad">Consultar disponibilidad</button>
+    </div></form>
+  </section>
+  <section class="portada portada--empresa" data-para="empresa" aria-label="Inicio para empresas">
+    <Muro tono="noche" />
+    <div class="contenedor portada__dos">
+      <div class="portada__texto">
+        <h1><span class="linea"><span>Tu equipo rinde más </span></span><span class="linea"><span>cuando descansa bien</span></span></h1>
+        <p data-sube>Alojamiento en Moquegua para técnicos, supervisores y cuadrillas, con alimentación y lavandería en el mismo hotel.</p>
+      </div>
+      <div class="portada__marco" data-portada-foto><Foto nombre="fachada" sizes="(max-width: 899px) 100vw, 40vw" loading="eager" data-portada-img /></div>
+    </div>
+    <form class="barra contenedor" data-barra="empresa" novalidate><div class="barra__caja" data-sube>
+      <label>Ingreso<input type="date" name="ingreso" /></label><label>Salida<input type="date" name="salida" /></label>
+      <label>Trabajadores<input type="number" name="trabajadores" min="1" max="500" value="5" inputmode="numeric" /></label>
+      <button class="btn" type="submit" data-evento="cta_corporativa">Pedir propuesta</button>
+    </div></form>
+  </section>
+</div>

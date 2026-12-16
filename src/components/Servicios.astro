@@ -1,0 +1,33 @@
+---
+import Muro from './Muro.astro';
+import Fondo from './Fondo.astro';
+import { incluidos, hotel } from '../config/hotel.js';
+const iconos = {
+  Desayuno: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3',
+  Wifi: 'M3 9a13 13 0 0 1 18 0M6.5 12.700a8 8 0 0 1 11 0M9.700 16.200a3.500 3.500 0 0 1 4.600 0M12 19.500v.01',
+  Cochera: 'M4 16v-4l2-5h12l2 5v4ZM4 12h16M7 16v2.500M17 16v2.500',
+  Ascensor: 'M5 3h14v18H5ZM12 3v18M8.500 10v4M15.500 10v4',
+  TV: 'M3 5h18v11H3ZM8 20h8',
+  Frigobar: 'M6 3h12v18H6ZM6 10h12M9 6v1.500M9 13v3',
+};
+---
+<section class="servicios seccion" id="servicios">
+  <Muro tono="claro" />
+  <div class="contenedor servicios__marco">
+    <div class="servicios__cabeza">
+      <h2 data-titulo>Lo del día a día, resuelto en el hotel</h2>
+      <p class="frase" data-entra>Camas tendidas, luz individual, escritorio y cortinas en la ventana. Y además, lo que más se agradece lejos de casa.</p>
+    </div>
+    <article class="serv serv--comida">
+      <div class="serv__imagen" data-cortina><Fondo nombre="mesa" alt="Taza de café servida junto a la ventana" sizes="(max-width: 899px) 92vw, 44vw" calidad={82} data-parallax="" /></div>
+      <h3 data-entra>Alimentación</h3>
+      <p data-entra><span data-para="personal">Desayunar antes de salir, o comer sin tener que buscar dónde. Cuentas con servicio de alimentación en el mismo hotel, para ti y los tuyos.</span><span data-para="empresa">Servicio de alimentación en el mismo hotel para todo el grupo. Cuéntanos los turnos y coordinamos la modalidad.</span> {hotel.horarios.alimentacion ?? 'Consulta horarios y modalidades al reservar.'}</p>
+    </article>
+    <article class="serv serv--ropa">
+      <div class="serv__imagen" data-cortina><Fondo nombre="ropa" alt="Toallas limpias y dobladas" sizes="(max-width: 899px) 92vw, 44vw" calidad={82} data-parallax="" /></div>
+      <h3 data-entra>Lavandería</h3>
+      <p data-entra><span data-para="personal">Ropa limpia sin perder medio día. Muy útil cuando te quedas varias noches o cuando la maleta de los niños ya no alcanza.</span><span data-para="empresa">Ropa limpia sin salir del hotel, muy útil en rotaciones y proyectos de varias semanas.</span></p>
+    </article>
+    {incluidos.length > 0 && <div class="incluidos"><h3 data-entra>También en el hotel</h3><ul>{incluidos.map((t) => <li data-entra><svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconos[t] ?? 'M5 12.500l4.500 4.500L19 7.500'} /></svg>{t}</li>)}</ul></div>}
+  </div>
+</section>
