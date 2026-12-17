@@ -73,3 +73,9 @@ await rec('9.jpg', 0, 26, 206, 180, 'detalle-cuadro');
 await rec('3.jpg', 0, 54, 206, 152, 'detalle-dos-camas');
 await rec('11.jpg', 67, 6, 137, 194, 'habitacion-dos-camas-cuadros');
 await rec('10.jpg', 14, 62, 178, 132, 'habitacion-ventana-escritorio');
+// tarjeta digital del hotel (capturas de celular): solo la foto, sin bordes ni botones
+await rec('12.jpg', 42, 238, 656, 490, 'tarjeta-matrimonial');
+await rec('13.jpg', 42, 394, 656, 490, 'tarjeta-doble');
+await rec('14.jpg', 42, 238, 656, 490, 'tarjeta-king');
+// cochera: se deja fuera el letrero del local vecino
+await rec('15.jpg', 190, 412, 511, 492, 'cochera');

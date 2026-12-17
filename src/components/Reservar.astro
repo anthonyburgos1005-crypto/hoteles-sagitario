@@ -34,12 +34,12 @@ const si = ['No', 'Sí', 'Quiero más información'];
         <p class="formulario__estado" data-estado role="status"></p>
         <p class="formulario__nota">Tus datos solo se usan para escribir el mensaje. Esta página no los guarda.</p>
       </form>
-      <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen>
+      <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen data-precios={JSON.stringify(Object.fromEntries(habitaciones.map((h) => [h.nombre, h.precio])))}>
         <div class="resumen__fotos">{habitaciones.map((h, i) => <div class:list={{ activa: i === 0 }} data-foto-tipo={h.nombre}><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}</div>
         <p class="resumen__noches"><strong data-r="noches"></strong><span data-r="noches-texto">Elige tus fechas</span></p>
         <dl>
           <div><dt>Ingreso</dt><dd data-r="ingreso">Por elegir</dd></div><div><dt>Salida</dt><dd data-r="salida">Por elegir</dd></div>
-          <div><dt>Para</dt><dd data-r="personas">1 huésped, 1 habitación</dd></div><div><dt>Habitación</dt><dd data-r="tipo">Aún no lo sé</dd></div>
+          <div><dt>Para</dt><dd data-r="personas">1 huésped, 1 habitación</dd></div><div><dt>Habitación</dt><dd data-r="tipo">Aún no lo sé</dd></div><div><dt>Referencia</dt><dd data-r="tarifa">Desde S/ {Math.min(...habitaciones.map((h) => h.precio ?? Infinity))} por noche</dd></div>
           <div><dt>Motivo</dt><dd data-r="motivo">Turismo</dd></div><div><dt>Servicios</dt><dd data-r="servicios">Solo hospedaje</dd></div>
         </dl>
         <p class="resumen__estado">Pendiente de confirmación del hotel. No se realiza ningún cobro en esta página.</p>

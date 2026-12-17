@@ -15,6 +15,10 @@ export const ajustes = {
   'detalle-cuadro': { k: 5, ruido: 2.2, blanco: [.5, .12, .22, .25], fuerza: .8, pared: 166, sat: 1.05 },
   'detalle-dos-camas': { k: 5, ruido: 2.2, blanco: [.2, .15, .3, .18], fuerza: .8, pared: 176, sat: 1.04 },
   'habitacion-dos-camas-cuadros': { k: 5, ruido: 2, blanco: [.75, .2, .12, .12], fuerza: .4, pared: 192, sat: 1.02 },
+  'tarjeta-matrimonial': { k: 4, ruido: 2.2, blanco: [.62, .08, .25, .2], fuerza: .7, pared: 200, sat: 1.03 },
+  'tarjeta-doble': { k: 4, ruido: 2.2, blanco: [.1, .06, .22, .22], fuerza: .7, pared: 204, sat: 1.02 },
+  'tarjeta-king': { k: 4, ruido: 2.2, blanco: [.2, .05, .4, .12], fuerza: .7, pared: 206, sat: 1.02 },
+  cochera: { k: 4, ruido: 2.6, sat: 1.0, luz: 1.12 },
   'habitacion-ventana-escritorio': { k: 5, ruido: 2, blanco: [.16, .1, .1, .14], fuerza: .4, pared: 182, sat: 1.0 },
 };
 const lanczos = (x) => { x = Math.abs(x); if (x < 1e-6) return 1; if (x >= 3) return 0; const p = Math.PI * x; return (3 * Math.sin(p) * Math.sin(p / 3)) / (p * p); };

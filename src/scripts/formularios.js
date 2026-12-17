@@ -8,7 +8,7 @@ export const enlaceWhatsApp = (texto) => `https://wa.me/${config().whatsapp}?tex
 const linea = (t, v) => (v ? `${t}: ${v}\n` : '');
 const fechas = (d) => `${linea('Ingreso', bonita(d.ingreso))}${linea('Salida', bonita(d.salida))}${linea('Estadía', nNoches(noches(d.ingreso, d.salida)))}`;
 const redactar = {
-  reserva: (d) => `Hola, Hoteles Sagitario. Quisiera consultar disponibilidad.\n\n${linea('Nombre', d.nombre)}${linea('Celular', d.celular)}${linea('Correo', d.correo)}${fechas(d)}${linea('Huéspedes', d.huespedes)}${linea('Habitaciones', d.habitaciones)}${linea('Habitación de interés', d.tipo)}${linea('Motivo', d.motivo)}${linea('Alimentación', d.alimentacion)}${linea('Lavandería', d.lavanderia)}${linea('Comentarios', d.comentarios)}\nQuedo a la espera de su confirmación.`,
+  reserva: (d) => `Hola, Hoteles Sagitario. Quisiera consultar disponibilidad.\n\n${linea('Nombre', d.nombre)}${linea('Celular', d.celular)}${linea('Correo', d.correo)}${fechas(d)}${linea('Huéspedes', d.huespedes)}${linea('Habitaciones', d.habitaciones)}${linea('Habitación de interés', d.tipo)}${linea('Tarifa de referencia', document.querySelector('[data-r=tarifa]')?.textContent)}${linea('Motivo', d.motivo)}${linea('Alimentación', d.alimentacion)}${linea('Lavandería', d.lavanderia)}${linea('Comentarios', d.comentarios)}\nQuedo a la espera de su confirmación.`,
   empresa: (d) => `Hola, Hoteles Sagitario. Solicito una propuesta corporativa de alojamiento.\n\n${linea('Empresa', d.empresa)}${linea('Contacto', d.contacto)}${linea('Trabajadores', d.trabajadores)}${fechas(d)}${linea('Alimentación', d.alimentacion)}${linea('Observaciones', d.observaciones)}\nQuedo a la espera de su propuesta.`,
 };
 
@@ -54,6 +54,9 @@ function resumen(form) {
   poner('ingreso', bonita(d.ingreso) || 'Por elegir'); poner('salida', bonita(d.salida) || 'Por elegir');
   poner('personas', `${plural(d.huespedes, 'huésped', 'huéspedes')}, ${plural(d.habitaciones, 'habitación', 'habitaciones')}`);
   poner('tipo', d.tipo); poner('motivo', d.motivo);
+  // Tarifa de referencia: precio por noche de la tarjeta del hotel × noches × habitaciones. La confirma el hotel.
+  const precios = JSON.parse(caja.dataset.precios), p = precios[d.tipo], hab = Math.max(1, Number(d.habitaciones) || 1), minimo = Math.min(...Object.values(precios).filter(Boolean));
+  poner('tarifa', p ? (n > 0 ? `S/ ${p * n * hab} por ${n === 1 ? 'la noche' : `${n} noches`}${hab > 1 ? ` y ${hab} habitaciones` : ''}` : `S/ ${p} por noche`) : `Desde S/ ${minimo} por noche`);
   const s = [d.alimentacion !== 'No' && 'alimentación', d.lavanderia !== 'No' && 'lavandería'].filter(Boolean).join(' y ');
   const fotos = [...caja.querySelectorAll('[data-foto-tipo]')], elegida = fotos.find((f) => f.dataset.fotoTipo === d.tipo) ?? fotos[0];
   fotos.forEach((f) => f.classList.toggle('activa', f === elegida));

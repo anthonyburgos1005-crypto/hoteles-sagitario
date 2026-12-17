@@ -61,10 +61,8 @@
 .g { aspect-ratio: 4 / 3; }
 @media (max-width: 799px) {
   .fila { grid-template-columns: 1fr 1fr; }
-  .fila:nth-child(-n+3) .g:first-child, .fila:first-child .g { grid-column: 1 / -1; }
-  .fila:nth-child(1) .g:last-child { aspect-ratio: 1; }
-  .fila:nth-child(2) .g:not(:first-child) { aspect-ratio: 3 / 4; }
-  .fila:nth-child(3) .g:first-child { aspect-ratio: 1; }
+  .fila .g:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .fila .g:not(:first-child) { aspect-ratio: 1; }
 }
 @media (min-width: 800px) { .galeria__muro { gap: clamp(12px, 1.3vw, 22px); } .fila { display: flex; gap: clamp(12px, 1.3vw, 22px); } .g { flex: var(--a) 1 0; aspect-ratio: var(--a); min-width: 0; } }
 .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d1218; color: #fff; touch-action: pan-y pinch-zoom; }
@@ -161,3 +159,11 @@ html:not(.js) .flotante { translate: 0; visibility: visible; }
 .perdido { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 20px; padding: var(--margen); background: var(--noche); color: #fff; }
 .perdido__logo { width: 180px; color: var(--bronce); }
 .perdido h1 { font-size: var(--t-titulo); }
+
+/* Precio y cochera */
+.hab__precio { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: var(--caoba); }
+.ubicacion__ref { font-weight: 600; color: var(--caoba); }
+.ubicacion__cochera { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 12px; background: var(--niebla); }
+.ubicacion__cochera .foto { aspect-ratio: 1; }
+.ubicacion__cochera p { font-size: 1rem; line-height: 1.4; }
+.ubicacion__cochera strong { display: block; }

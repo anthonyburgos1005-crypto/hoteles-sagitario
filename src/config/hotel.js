@@ -18,7 +18,7 @@ export const hotel = {
   correo: null, // ← COMPLETAR: 'reservas@tudominio.com'
 
   // ── Dirección ─────────────────────────────────────────────────────
-  direccion: { calle: 'Calle Libertad 676', ciudad: 'Moquegua', region: 'Moquegua', pais: 'Perú', codigoPostal: '18001' },
+  direccion: { calle: 'Calle Libertad 676', referencia: 'A una cuadra de la Plaza de Armas', ciudad: 'Moquegua', region: 'Moquegua', pais: 'Perú', codigoPostal: '18001' },
   coordenadas: null, // ← COMPLETAR: { lat: -17.19, lng: -70.93 } copiadas desde Google Maps
 
   // ── Dominio definitivo (necesario para Google y para compartir) ───
@@ -51,45 +51,50 @@ export const hotel = {
 };
 
 /* ── HABITACIONES ──────────────────────────────────────────────────────
-   Descritas solo por lo que se ve en las fotografías entregadas.
-   nombre, capacidad y precio: reemplazar por los oficiales del hotel.  */
+   Nombres, camas y tarifas tomados de la tarjeta digital del hotel.
+   precio: soles por noche (número). Con null la web dice "Según fechas".
+   capacidad: con null la web dice "Te la confirmamos al consultar".      */
 export const habitaciones = [
   {
-    id: 'cama-grande',
-    nombre: 'Habitación con cama grande',
-    descripcion: 'Cama grande con cabecera tapizada, luces de lectura a cada lado y un ropero de madera con espejo para instalarte con calma.',
-    cama: 'Una cama grande',
-    capacidad: null, // ← COMPLETAR: '2 personas'
-    precio: null, // ← COMPLETAR: 'S/ 000 por noche'
+    id: 'king',
+    nombre: 'Habitación King',
+    descripcion: 'La más amplia para dos: cama King de 3 plazas con cabecera tapizada, luces de lectura y ropero de madera con espejo.',
+    cama: 'Una cama de 3 plazas',
+    capacidad: '2 personas',
+    precio: 150,
     incluye: ['Televisor', 'Frigobar', 'Ropero con espejo', 'Escritorio y silla', 'Teléfono'],
-    fotos: ['habitacion-cama-grande', 'detalle-ropero', 'detalle-cuadro'],
+    fotos: ['tarjeta-king', 'habitacion-cama-grande', 'detalle-ropero'],
   },
   {
-    id: 'una-cama',
-    nombre: 'Habitación con una cama',
-    descripcion: 'Un espacio luminoso y ordenado, con mesa para comer algo, leer o revisar pendientes antes de dormir.',
-    cama: 'Una cama',
-    capacidad: null, // ← COMPLETAR
-    precio: null, // ← COMPLETAR
-    incluye: ['Mesa y silla', 'Velador', 'Luz de lectura', 'Teléfono'],
-    fotos: ['habitacion-una-cama', 'detalle-cama-toallas', 'habitacion-ventana-escritorio'],
+    id: 'matrimonial',
+    nombre: 'Habitación Matrimonial',
+    descripcion: 'Cama de 2 plazas con cabecera de madera, luces de lectura y velador. Cómoda y tranquila para una pareja o para quien viaja solo.',
+    cama: 'Una cama de 2 plazas',
+    capacidad: '2 personas',
+    precio: 120,
+    incluye: ['Velador', 'Luces de lectura', 'Mesa y silla', 'Teléfono'],
+    fotos: ['tarjeta-matrimonial', 'habitacion-una-cama', 'detalle-cama-toallas'],
   },
   {
-    id: 'dos-camas',
-    nombre: 'Habitación con dos camas',
-    descripcion: 'Para familia, amigos o compañeros de trabajo: cada quien con su cama y su luz, y un escritorio para compartir.',
-    cama: 'Dos camas',
-    capacidad: null, // ← COMPLETAR
-    precio: null, // ← COMPLETAR
-    incluye: ['Escritorio y silla', 'Velador', 'Luz individual'],
-    fotos: ['habitacion-dos-camas', 'habitacion-dos-camas-cuadros', 'detalle-dos-camas'],
+    id: 'doble-familiar',
+    nombre: 'Habitación Doble Familiar',
+    descripcion: 'Dos camas de 2 plazas para familias, amigos o compañeros de trabajo: cada quien con su cama y su luz.',
+    cama: 'Dos camas de 2 plazas',
+    capacidad: null, // ← COMPLETAR: '4 personas'
+    precio: 180,
+    incluye: ['Velador', 'Luz individual', 'Teléfono'],
+    fotos: ['tarjeta-doble', 'habitacion-dos-camas', 'habitacion-dos-camas-cuadros'],
   },
 ];
+export const soles = (n) => `S/ ${n}`;
+
+/* ── COCHERA ─────────────────────────────────────────────────────────── */
+export const cochera = { nombre: 'Cochera exterior', lugar: 'Jr. Moquegua, a media cuadra del hotel', foto: 'cochera' };
 
 /* ── SERVICIOS ADICIONALES ─────────────────────────────────────────────
    Tomados del afiche del hotel ("Incluye: ascensor, desayuno, cochera,
    TV, wifi, frigobar"). Borra la línea del que ya no ofrezcas.          */
-export const incluidos = ['Desayuno', 'Wifi', 'Cochera', 'Ascensor', 'TV', 'Frigobar'];
+export const incluidos = ['Desayuno', 'Wifi', 'Cochera exterior', 'Ascensor', 'TV', 'Frigobar'];
 
 /* ── FOTOGRAFÍAS ───────────────────────────────────────────────────────
    Los archivos están en src/assets/fotos. Para cambiar una foto,
@@ -106,15 +111,20 @@ export const textoFotos = {
   'detalle-dos-camas': 'Dos camas tendidas con cabeceras de madera',
   'detalle-cama': 'Cama grande con almohadas y lámpara de lectura',
   'detalle-ropero': 'Ropero de madera con espejo y cajones',
+  'tarjeta-king': 'Habitación King con cama de 3 plazas y cabecera tapizada',
+  'tarjeta-matrimonial': 'Habitación Matrimonial con cama de 2 plazas y luces de lectura',
+  'tarjeta-doble': 'Habitación Doble Familiar con dos camas de 2 plazas',
+  cochera: 'Portón de la cochera exterior en Jr. Moquegua, de noche',
   letrero: 'Letrero de Sagitario Hotels en la entrada',
   fachada: 'Fachada de Hoteles Sagitario con balcones de madera',
 };
 
 // Galería por filas: [foto, proporción ancho/alto]. Cada fila se ajusta sola a todo el ancho.
 export const galeria = [
-  [['habitacion-cama-grande', 1.85], ['fachada', 0.82]],
+  [['tarjeta-king', 1.34], ['fachada', 0.82], ['tarjeta-matrimonial', 1.34]],
   [['letrero', 1.35], ['habitacion-una-cama-vertical', 0.74], ['habitacion-dos-camas', 1.3]],
-  [['detalle-ropero', 0.75], ['habitacion-una-cama', 1.3], ['detalle-cama', 1.3]],
+  [['detalle-ropero', 0.75], ['tarjeta-doble', 1.34], ['habitacion-cama-grande', 1.85]],
+  [['habitacion-una-cama', 1.3], ['detalle-cama', 1.3]],
   [['detalle-cama-toallas', 1.3], ['habitacion-dos-camas-cuadros', 0.74], ['detalle-cuadro', 1.14], ['detalle-dos-camas', 1.3]],
 ];
 
@@ -123,9 +133,11 @@ export const galeria = [
 export const preguntas = [
   ['¿Mi reserva queda confirmada al enviar el formulario?', 'Todavía no. El formulario prepara tu solicitud y la envía por WhatsApp. El hotel revisa la disponibilidad y te confirma por ese mismo medio.'],
   ['¿Puedo ir con mi familia o en pareja?', 'Por supuesto. Recibimos a familias, parejas y viajeros. Cuéntanos cuántos son y te indicamos la habitación que mejor les acomoda.', 'personal'],
+  ['¿Cuánto cuesta la noche?', 'La Matrimonial está a S/ 120, la King a S/ 150 y la Doble Familiar a S/ 180 por noche. Escríbenos con tus fechas para confirmar la disponibilidad.', 'personal'],
   ['¿Pueden alojar a un grupo de trabajadores?', 'Sí, atendemos solicitudes de empresas y contratistas. Indícanos cuántas personas son y las fechas, y preparamos una propuesta según la disponibilidad.', 'empresa'],
   ['¿Puedo quedarme varias semanas?', 'Sí. Las condiciones y la tarifa dependen de la duración, por eso conviene consultarlas con tus fechas.', 'personal'],
   ['¿De qué depende la tarifa corporativa?', 'Del número de personas, las fechas y la duración de la estadía. Con esos datos el hotel prepara la propuesta.', 'empresa'],
+  ['¿Tienen cochera?', 'Sí, cochera exterior en Jr. Moquegua, a media cuadra del hotel. Avísanos al reservar si vienes en vehículo.'],
   ['¿Tienen servicio de alimentación?', 'Sí. Marca la opción en el formulario y te informaremos sobre horarios y modalidades para tu estadía.'],
   ['¿Puedo lavar mi ropa?', 'Contamos con servicio de lavandería. Cuéntanos qué necesitas lavar y con qué frecuencia para coordinarlo.'],
 ];
