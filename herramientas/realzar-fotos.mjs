@@ -6,23 +6,20 @@ import sharp from 'sharp';
 
 // recorte: [x, y, ancho, alto] en píxeles del original · pared: [x, y, ancho, alto] en 0..1 del recorte
 // papeles: zonas a borrar, en píxeles del original. modo 'lados' rellena con el color de los bordes
-// izquierdo y derecho (paredes o columnas lisas); modo 'copia' busca al costado un trozo igual (rejas, cerámicos).
+// izquierdo y derecho (paredes o columnas lisas); modo 'copia' busca al costado un trozo igual (rejas, cerámicos);
+// modo 'vertical' rellena con el color de arriba y de abajo (objetos sobre una sábana lisa).
 export const fotos = {
   // ── Calle Moquegua 369 (sede principal) ──
   'm-fachada': { de: 'm-fachada.jpg', recorte: [40, 0, 1160, 1560], sat: 1.08, luz: 1.04, papeles: [[421, 926, 86, 114, 'lados'], [528, 1084, 58, 44, 'copia'], [704, 1008, 40, 148, 'copia']] },
   'm-fachada-alta': { de: 'm-fachada-alta.jpg', recorte: [0, 0, 1200, 1470], sat: 1.08, luz: 1.04 },
-  'm-individual': { de: 'm-individual.jpg', pared: [.02, .25, .1, .2], blanco: 214 },
-  'm-individual-2': { de: 'm-individual-2.jpg', pared: [.0, .0, .12, .12], blanco: 210 },
-  'm-doble': { de: 'm-doble.jpg', recorte: [0, 240, 1200, 750], luz: 1.32, sat: 1.0 },
+  'm-doble': { de: 'm-doble.jpg', recorte: [0, 240, 1200, 750], luz: 1.32, sat: 1.0, papeles: [[449, 720, 40, 20, 'copia'], [449, 740, 40, 15, 'lados']] },
   'm-doble-2': { de: 'm-doble-2.jpg', pared: [.2, .02, .3, .12], blanco: 212 },
-  'm-king': { de: 'm-king.jpg', pared: [.3, .05, .4, .15], blanco: 220 },
+  'm-king': { de: 'm-king.jpg', pared: [.3, .05, .4, .15], blanco: 220, papeles: [[300, 990, 128, 90, 'vertical']] },
   'm-king-2': { de: 'm-king-2.jpg', pared: [.3, .02, .3, .12], blanco: 220 },
   'm-king-3': { de: 'm-king-3.jpg', pared: [.3, .02, .3, .1], blanco: 220 },
   'm-patchwork': { de: 'm-patchwork.jpg', pared: [.35, .02, .3, .12], blanco: 214 },
-  'm-azul': { de: 'm-azul.jpg', pared: [.55, .02, .3, .1], blanco: 214 },
   'm-sofa': { de: 'm-sofa.jpg', pared: [.3, .02, .3, .08], blanco: 214 },
   'm-roja': { de: 'm-roja.jpg', pared: [.05, .02, .15, .15], blanco: 210 },
-  'm-beige': { de: 'm-beige.jpg', pared: [.3, .02, .3, .12], blanco: 214 },
   'm-balcon': { de: 'm-balcon.jpg', sat: 1.1 },
   'm-toalla': { de: 'm-toalla.jpg', sat: 1.04 },
   'm-flores': { de: 'm-flores.jpg', pared: [.05, .6, .2, .2], blanco: 216 },
@@ -31,17 +28,15 @@ export const fotos = {
   'l-fachada': { de: 'l-fachada.jpg', recorte: [0, 0, 1200, 1600], sat: 1.06, luz: 1.03 },
   'l-matrimonial': { de: 'l-matrimonial.jpg', pared: [.82, .02, .15, .15], blanco: 206 },
   'l-matrimonial-2': { de: 'l-matrimonial-2.jpg', pared: [.02, .02, .12, .18], blanco: 206 },
-  'l-simple': { de: 'l-simple.jpg', pared: [.65, .12, .15, .15], blanco: 212 },
+  'l-simple': { de: 'l-simple.jpg', pared: [.65, .12, .15, .15], blanco: 212, recorte: [378, 0, 1222, 1200] },
   // ── Calle Mariano Lino Urquieta 336 ──
   'u-fachada': { de: 'u-fachada.jpg', sat: 1.06, luz: 1.03 },
   'u-simple': { de: 'u-simple.jpg', recorte: [0, 300, 1200, 660], pared: [.05, .05, .18, .2], blanco: 212 },
-  'u-doble': { de: 'u-doble.jpg', pared: [.65, .12, .2, .15], blanco: 212 },
+  'u-doble': { de: 'u-doble.jpg', recorte: [120, 0, 1360, 1200], pared: [.6, .12, .2, .15], blanco: 212 },
   'u-doble-2': { de: 'u-doble-2.jpg', pared: [.05, .08, .2, .2], blanco: 210 },
   'u-matrimonial': { de: 'u-matrimonial.jpg', pared: [.6, .03, .3, .15], blanco: 212 },
   'u-matrimonial-2': { de: 'u-matrimonial-2.jpg', sat: 1.05, luz: 1.06 },
-  'u-familiar': { de: 'u-familiar.jpg', pared: [.65, .05, .25, .15], blanco: 212 },
-  'u-familiar-2': { de: 'u-familiar-2.jpg', pared: [.35, .1, .3, .2], blanco: 210 },
-  'u-familiar-3': { de: 'u-familiar-3.jpg', pared: [.4, .03, .3, .15], blanco: 212 },
+  'u-familiar': { de: 'u-familiar.jpg', recorte: [0, 0, 1480, 1200], pared: [.6, .05, .25, .15], blanco: 212 },
 };
 
 async function realzar(n) {
@@ -51,7 +46,13 @@ async function realzar(n) {
   const at = (x, y, k) => d[(y * W + x) * 3 + k];
   // 1. papeles pegados
   for (const [x0, y0, w, h, modo] of c.papeles ?? []) {
-    if (modo === 'lados') {
+    if (modo === 'vertical') {
+      // rellena con el color de arriba y de abajo (sábanas y superficies lisas con objetos encima)
+      for (let x = x0; x < x0 + w; x++) {
+        const T = [0, 1, 2].map((k) => (at(x, y0 - 3, k) + at(x, y0 - 2, k) + at(x, y0 - 1, k)) / 3), B = [0, 1, 2].map((k) => (at(x, y0 + h, k) + at(x, y0 + h + 1, k) + at(x, y0 + h + 2, k)) / 3);
+        for (let y = y0; y < y0 + h; y++) { const s = (y - y0 + .5) / h; for (let k = 0; k < 3; k++) d[(y * W + x) * 3 + k] = Math.round(T[k] * (1 - s) + B[k] * s + (Math.random() - .5) * 3); }
+      }
+    } else if (modo === 'lados') {
       for (let y = y0; y < y0 + h; y++) {
         const L = [0, 1, 2].map((k) => (at(x0 - 3, y, k) + at(x0 - 2, y, k) + at(x0 - 1, y, k)) / 3), R = [0, 1, 2].map((k) => (at(x0 + w, y, k) + at(x0 + w + 1, y, k) + at(x0 + w + 2, y, k)) / 3);
         for (let x = x0; x < x0 + w; x++) { const t = (x - x0 + .5) / w; for (let k = 0; k < 3; k++) d[(y * W + x) * 3 + k] = Math.round(L[k] * (1 - t) + R[k] * t + (Math.random() - .5) * 3); }

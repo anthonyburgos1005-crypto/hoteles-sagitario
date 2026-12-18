@@ -74,9 +74,9 @@ export const sedes = [
     cochera: { lugar: 'Jr. Moquegua, a media cuadra del hotel' },
     notas: [adelantado],
     habitaciones: [
-      { id: 'individual', nombre: 'Individual', precio: 100, cama: 'Una cama', capacidad: '1 persona', descripcion: 'Para quien viaja solo: cama con cabecera de madera, cortinas amplias y baño propio.', fotos: ['m-individual'], video: 'm-individual' },
+      { id: 'individual', nombre: 'Individual', precio: 100, cama: 'Una cama', capacidad: '1 persona', descripcion: 'Para quien viaja solo: cama con cabecera de madera, cortinas amplias y baño propio.', fotos: [] },
       { id: 'matrimonial', nombre: 'Matrimonial', precio: 120, cama: 'Una cama de 2 plazas', capacidad: '2 personas', descripcion: 'Cama de 2 plazas con cabecera de madera, luces de lectura y velador. Tranquila para una pareja.', fotos: [] },
-      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'm-azul', 'm-sofa', 'm-roja', 'm-beige'], video: 'm-king' },
+      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'm-sofa', 'm-roja'], video: 'm-king' },
       { id: 'doble', nombre: 'Doble', precio: 180, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas con su velador, para viajar con un amigo, un familiar o un compañero de trabajo.', fotos: ['m-doble'], video: 'm-doble' },
       { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 180, cama: 'Dos camas de 2 plazas', capacidad: null, descripcion: 'Dos camas de 2 plazas para familias o grupos pequeños.', fotos: [] },
     ],
@@ -96,9 +96,9 @@ export const sedes = [
     notas: [adelantado],
     habitaciones: [
       { id: 'simple', nombre: 'Simple', precio: 70, cama: null, capacidad: '1 persona', descripcion: 'Cama con cabecera negra, escritorio de madera, frigobar y ropero amplio.', fotos: ['l-simple'] },
-      { id: 'matrimonial', nombre: 'Matrimonial', precio: 100, cama: null, capacidad: '2 personas', descripcion: 'Cama amplia con cabecera de madera, luces de lectura y cuadro de la ciudad.', fotos: ['l-matrimonial'], video: 'l-matrimonial' },
+      { id: 'matrimonial', nombre: 'Matrimonial', precio: 100, cama: null, capacidad: '2 personas', descripcion: 'Cama amplia con cabecera de madera, luces de lectura y cuadro de la ciudad.', fotos: ['l-matrimonial'] },
       { id: 'doble', nombre: 'Doble', precio: 120, cama: 'Dos camas de plaza y media', capacidad: null, descripcion: null, fotos: [] },
-      { id: 'queen', nombre: 'Queen', precio: 130, cama: 'Cama Queen', capacidad: '2 personas', descripcion: 'Cama Queen con cabecera negra, luces doradas de lectura y escritorio.', fotos: [], video: 'l-queen' },
+      { id: 'queen', nombre: 'Queen', precio: 130, cama: 'Cama Queen', capacidad: '2 personas', descripcion: 'Cama Queen con cabecera negra, luces doradas de lectura y escritorio.', fotos: [] },
       { id: 'king', nombre: 'King', precio: 130, cama: 'Cama King', capacidad: '2 personas', descripcion: null, fotos: [] },
       { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 150, cama: 'Dos camas de 2 plazas', capacidad: null, descripcion: null, fotos: [] },
     ],
@@ -120,7 +120,7 @@ export const sedes = [
       { id: 'simple', nombre: 'Simple', precio: 60, cama: null, capacidad: '1 persona', descripcion: 'Cama con cabecera tapizada, escritorio y ropero, para quien viaja solo.', fotos: ['u-simple'], video: 'u-simple' },
       { id: 'matrimonial', nombre: 'Matrimonial', precio: 80, cama: null, capacidad: '2 personas', descripcion: 'Cama amplia con cabecera tapizada, televisor, escritorio y ventana con cortinas.', fotos: [], video: 'u-matrimonial' },
       { id: 'doble', nombre: 'Doble', precio: 100, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas con su velador en medio, para viajar acompañado.', fotos: ['u-doble'] },
-      { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 120, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas, una de ellas amplia, para familias o grupos pequeños.', fotos: ['u-familiar', 'u-familiar-2', 'u-familiar-3'] },
+      { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 120, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas, una de ellas amplia, para familias o grupos pequeños.', fotos: ['u-familiar'] },
     ],
   },
 ];
@@ -146,14 +146,11 @@ export const incluidos = ['Desayuno', 'Wifi', 'Cochera exterior', 'Ascensor', 'T
 export const textoFotos = {
   'm-fachada': 'Fachada de la sede de Calle Moquegua 369 con el letrero de Sagitario Hotels',
   'm-fachada-alta': 'Balcones de madera de la sede de Calle Moquegua 369',
-  'm-individual': 'Habitación Individual de la sede Calle Moquegua',
   'm-doble': 'Habitación Doble con dos camas en la sede Calle Moquegua',
   'm-king': 'Habitación King con cama amplia en la sede Calle Moquegua',
   'm-king-2': 'Sillón y escritorio de la habitación King',
-  'm-azul': 'Habitación con cubrecama azul y frigobar',
   'm-sofa': 'Habitación con sillón y televisor',
   'm-roja': 'Habitación con dos camas y balcón',
-  'm-beige': 'Habitación con cama de 2 plazas y velador de madera',
   'm-balcon': 'Vista desde el balcón de la sede Calle Moquegua',
   'm-toalla': 'Toalla bordada de Suite Sagitario',
   'm-flores': 'Arreglo de plantas en la sede Calle Moquegua',
@@ -165,8 +162,6 @@ export const textoFotos = {
   'u-simple': 'Habitación Simple del Hostal Sagitario II',
   'u-doble': 'Habitación Doble con dos camas del Hostal Sagitario II',
   'u-familiar': 'Habitación Doble Familiar del Hostal Sagitario II',
-  'u-familiar-2': 'Dos camas de la habitación Doble Familiar',
-  'u-familiar-3': 'Cama con toallas en la habitación Doble Familiar',
 };
 
 // Galería por filas: [foto, proporción ancho/alto]. Cada fila se ajusta sola a todo el ancho.
