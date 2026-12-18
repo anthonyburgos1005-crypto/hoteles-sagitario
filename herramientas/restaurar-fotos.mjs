@@ -19,6 +19,20 @@ export const ajustes = {
   'tarjeta-doble': { k: 4, ruido: 2.2, blanco: [.1, .06, .22, .22], fuerza: .7, pared: 204, sat: 1.02 },
   'tarjeta-king': { k: 4, ruido: 2.2, blanco: [.2, .05, .4, .12], fuerza: .7, pared: 206, sat: 1.02 },
   cochera: { k: 4, ruido: 2.6, sat: 1.0, luz: 1.12 },
+  // sedes (fotos del hotel, 1200 × 1600): se duplica el tamaño
+  'u-simple': { k: 2, ruido: 1.6, blanco: [.05, .05, .18, .2], fuerza: .7, pared: 206, sat: 1.04 },
+  'u-doble': { k: 2, ruido: 1.6, blanco: [.65, .12, .2, .15], fuerza: .7, pared: 206, sat: 1.04 },
+  'u-doble-2': { k: 2, ruido: 1.6, blanco: [.05, .08, .2, .2], fuerza: .7, pared: 204, sat: 1.04 },
+  'u-matrimonial': { k: 2, ruido: 1.6, blanco: [.6, .03, .3, .15], fuerza: .7, pared: 206, sat: 1.05 },
+  'u-matrimonial-2': { k: 2, ruido: 1.6, sat: 1.05, luz: 1.06 },
+  'u-familiar': { k: 2, ruido: 1.6, blanco: [.65, .05, .25, .15], fuerza: .7, pared: 206, sat: 1.05 },
+  'u-familiar-2': { k: 2, ruido: 1.6, blanco: [.35, .1, .3, .2], fuerza: .7, pared: 204, sat: 1.05 },
+  'u-familiar-3': { k: 2, ruido: 1.6, blanco: [.4, .03, .3, .15], fuerza: .7, pared: 206, sat: 1.05 },
+  'u-fachada': { k: 2, ruido: 1.4, sat: 1.06 },
+  'l-matrimonial': { k: 2, ruido: 1.6, blanco: [.82, .02, .15, .15], fuerza: .6, pared: 204, sat: 1.04 },
+  'l-matrimonial-2': { k: 2, ruido: 1.6, blanco: [.02, .02, .12, .18], fuerza: .6, pared: 200, sat: 1.04 },
+  'l-simple': { k: 2, ruido: 1.6, blanco: [.65, .12, .15, .15], fuerza: .7, pared: 206, sat: 1.03 },
+  'l-recepcion': { k: 2, ruido: 1.6, sat: 1.0, luz: 1.04 },
   'habitacion-ventana-escritorio': { k: 5, ruido: 2, blanco: [.16, .1, .1, .14], fuerza: .4, pared: 182, sat: 1.0 },
 };
 const lanczos = (x) => { x = Math.abs(x); if (x < 1e-6) return 1; if (x >= 3) return 0; const p = Math.PI * x; return (3 * Math.sin(p) * Math.sin(p / 3)) / (p * p); };

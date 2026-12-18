@@ -1,23 +1,25 @@
 ---
 import Campo from './Campo.astro';
 import Muro from './Muro.astro';
-import { wa, mensajes } from '../config/hotel.js';
+import { wa, mensajes, sedes, promociones } from '../config/hotel.js';
 ---
 <section class="propuesta seccion" id="propuesta" data-para="empresa">
   <Muro tono="caoba" />
   <div class="contenedor propuesta__marco">
     <div class="propuesta__texto">
       <h2 data-titulo>Pide tu propuesta corporativa</h2>
-      <p class="frase" data-entra>Con estos datos el hotel puede responderte con una propuesta concreta. La tarifa depende del número de personas y de la duración.</p>
+      <p class="frase" data-entra>Con estos datos el hotel puede responderte con una propuesta concreta. La tarifa depende del número de personas y de la duración. {promociones}</p>
       <a class="btn btn--bronce" href={wa(mensajes.empresa)} target="_blank" rel="noopener" data-evento="whatsapp_empresa" data-entra>Prefiero escribir por WhatsApp</a>
     </div>
     <form class="formulario formulario--empresa" data-formulario="empresa" novalidate data-entra>
       <Campo prefijo="e" etiqueta="Nombre de la empresa" nombre="empresa" autocomplete="organization" ancho="todo" />
       <Campo prefijo="e" etiqueta="Persona de contacto" nombre="contacto" autocomplete="name" />
+      <Campo prefijo="e" etiqueta="Correo para la propuesta" nombre="correo" tipo="email" autocomplete="email" inputmode="email" />
       <Campo prefijo="e" etiqueta="Número de trabajadores" nombre="trabajadores" tipo="number" min="1" max="500" inputmode="numeric" />
       <Campo prefijo="e" etiqueta="Fecha de ingreso" nombre="ingreso" tipo="date" />
       <Campo prefijo="e" etiqueta="Fecha de salida" nombre="salida" tipo="date" />
-      <Campo prefijo="e" etiqueta="¿Necesitan alimentación?" nombre="alimentacion" opciones={['Sí', 'No', 'Por definir']} ancho="todo" />
+      <Campo prefijo="e" etiqueta="Sede preferida" nombre="sede" opciones={[{ valor: '', texto: 'La que convenga' }, ...sedes.map((s) => ({ valor: s.id, texto: s.nombre }))]} opcional />
+      <Campo prefijo="e" etiqueta="¿Necesitan alimentación?" nombre="alimentacion" opciones={['Sí', 'No', 'Por definir']} />
       <Campo prefijo="e" etiqueta="Observaciones" nombre="observaciones" tipo="area" opcional ancho="todo" placeholder="Turnos, rotaciones, lavandería…" />
       <p class="formulario__noches" data-noches aria-live="polite"></p>
       <button class="btn" type="submit">Enviar solicitud por WhatsApp</button>

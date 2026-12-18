@@ -1,0 +1,103 @@
+---
+// Las tres sedes, cada una en su propio apartado: fachada, tarifario, habitaciones con sus fotos y videos.
+// Las fotos de una sede nunca aparecen en otra (cada visor recorre solo su sede).
+import BotonFoto from './BotonFoto.astro';
+import Video from './Video.astro';
+import { sedes, soles, desde, mapaSede, promociones, cochera } from '../config/hotel.js';
+const pdf = "tarifarios-hoteles-sagitario.pdf"; // relativo: funciona en GitHub Pages y al abrir dist/index.html
+const textoVideo = {
+  'm-bano': 'Baño con ducha',
+  'l-recorrido': 'Ascensor, vista a los cerros y pasillos',
+  'l-matrimonial-2': 'Otra habitación Matrimonial',
+};
+const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
+---
+<section class="sedes seccion" id="habitaciones">
+  <div class="contenedor sedes__cabeza">
+    <h2 data-titulo>Tres sedes en Moquegua</h2>
+    <div data-entra>
+      <p><span data-para="personal">Elige la sede que te quede mejor y mira cada habitación con su precio por noche.</span><span data-para="empresa">Tres sedes para repartir al equipo según el presupuesto. Los precios son por habitación y noche; para grupos preparamos una propuesta corporativa.</span></p>
+      <a class="enlace" href={pdf} download data-evento="descarga_tarifario">Descargar los tarifarios en PDF</a>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <div class="sedes__pestanas" role="tablist" aria-label="Sedes" data-pestanas>
+      {sedes.map((s, i) => (
+        <button type="button" role="tab" id={`pestana-${s.id}`} aria-controls={`sede-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} data-pestana={s.id}>
+          <span class="sedes__calle">{s.nombre}</span>
+          <span class="sedes__marca">{s.marca}{s.principal && <b>Principal</b>}</span>
+          <span class="sedes__desde">Desde <strong>{soles(desde(s))}</strong> la noche</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {sedes.map((s, i) => (
+    <div class="sede" id={`sede-${s.id}`} role="tabpanel" aria-labelledby={`pestana-${s.id}`} tabindex="-1" data-sede={s.id} hidden={i > 0}>
+      <div class="contenedor sede__portada">
+        <BotonFoto nombre={s.fachada} grupo={`sede-${s.id}`} class="sede__fachada" sizes="(max-width: 899px) 92vw, 40vw" />
+        <div class="sede__texto">
+          <p class="sede__marca">{s.marca}</p>
+          <h3 class="sede__nombre">{s.nombre}</h3>
+          <p class="sede__ref">{s.referencia}</p>
+          <p class="sede__desc">{s.descripcion}</p>
+          <ul class="sede__rasgos">{s.rasgos.map((r) => <li>{r}</li>)}</ul>
+          <div class="acciones">
+            <a class="btn" href="#reservar" data-cotizar-sede={s.id} data-evento="cotizar_sede"><span data-para="personal">Cotizar en esta sede</span><span data-para="empresa">Pedir propuesta en esta sede</span></a>
+            <a class="enlace" href={mapaSede(s).ruta} target="_blank" rel="noopener" data-evento="como_llegar">Cómo llegar</a>
+          </div>
+        </div>
+        <div class="tarifario">
+          <div class="tarifario__cabeza"><p>Tarifario</p><p class="tarifario__marca">{s.marca}</p></div>
+          <ul>
+            {s.habitaciones.map((h) => (
+              <li>
+                <span class="tarifario__hab">{h.nombre}{detalle(h) && <small>{detalle(h)}</small>}</span>
+                <span class="tarifario__precio"><small>S/</small>{h.precio}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="tarifario__nota">Precios por habitación y por noche. {s.notas.join(' ')}</p>
+          <p class="tarifario__promo">{promociones}</p>
+        </div>
+      </div>
+
+      <div class="contenedor cuartos">
+        {s.habitaciones.filter((h) => h.fotos.length || h.video).map((h, j) => (
+          <article class:list={['cuarto', { 'cuarto--inversa': j % 2 }]} id={`hab-${s.id}-${h.id}`}>
+            <div class="cuarto__medios">
+              {h.fotos[0]
+                ? <BotonFoto nombre={h.fotos[0]} grupo={`${s.id}-${h.id}`} class="cuarto__principal" sizes="(max-width: 899px) 92vw, 54vw" />
+                : <Video nombre={h.video} texto={`Recorrido por la habitación ${h.nombre}`} class="cuarto__principal" />}
+              {(h.fotos.length > 1 || (h.fotos[0] && h.video)) && (
+                <div class="cuarto__mas">
+                  {h.fotos[0] && h.video && <Video nombre={h.video} texto="Recorrido" />}
+                  {h.fotos.slice(1).map((f) => <BotonFoto nombre={f} grupo={`${s.id}-${h.id}`} sizes="(max-width: 899px) 30vw, 14vw" />)}
+                </div>
+              )}
+            </div>
+            <div class="cuarto__datos">
+              <h4>Habitación {h.nombre}</h4>
+              <p class="cuarto__precio"><strong>{soles(h.precio)}</strong> por noche</p>
+              {detalle(h) && <p class="cuarto__cama">{detalle(h)}</p>}
+              {h.descripcion && <p class="cuarto__desc">{h.descripcion}</p>}
+              <a class="btn btn--chico" href="#reservar" data-elegir={`${s.id}|${h.id}`} data-elegir-texto={`Habitación ${h.nombre} en ${s.nombre}`} data-evento="cta_habitacion"><span data-para="personal">Cotizar esta habitación</span><span data-para="empresa">Pedirla para mi equipo</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {(s.galeria.length > 0 || s.videos.length > 0 || s.cochera) && (
+        <div class="contenedor sede__mas">
+          <h4>Más de la sede {s.corto}</h4>
+          <div class:list={["sede__mosaico", { "sede__mosaico--pocos": s.galeria.length + s.videos.length + (s.cochera ? 1 : 0) < 4 }]}>
+            {s.videos.map((v) => <Video nombre={v} texto={textoVideo[v] ?? 'Recorrido'} class="mosaico__video" />)}
+            {s.galeria.map((f) => <BotonFoto nombre={f} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 45vw, 20vw" />)}
+            {s.cochera && <figure class="mosaico__cochera"><BotonFoto nombre={s.cochera.foto} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 45vw, 20vw" /><figcaption><strong>{cochera.nombre}</strong>{s.cochera.lugar}</figcaption></figure>}
+          </div>
+        </div>
+      )}
+    </div>
+  ))}
+</section>

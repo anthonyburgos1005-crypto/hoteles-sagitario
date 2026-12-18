@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Muro from './Muro.astro';
 import Perfil from './Perfil.astro';
-import { hotel, mapa, wa, mensajes, direccionCompleta, incluidos } from '../config/hotel.js';
+import { hotel, wa, mensajes, incluidos, sedes, mapaSede } from '../config/hotel.js';
 const redes = Object.entries(hotel.redes).filter(([, u]) => u);
 ---
 <footer class="pie">
@@ -10,9 +10,9 @@ const redes = Object.entries(hotel.redes).filter(([, u]) => u);
   <div class="contenedor">
     <div class="pie__columnas">
       <div><p class="pie__frase"><span data-para="personal">Un lugar para descansar en Moquegua, con alimentación y lavandería, para quien viaja por gusto o en familia.</span><span data-para="empresa">Hospedaje en Moquegua para equipos de trabajo, con alimentación y lavandería en el mismo hotel.</span></p><a class="btn btn--bronce" href="#reservar"><span data-para="personal">Reservar</span><span data-para="empresa">Pedir propuesta</span></a></div>
-      <nav aria-label="Pie de página"><h3>Recorre</h3>{[['nosotros', 'Nosotros', 'personal'], ['empresas', 'Qué ofrecemos', 'empresa'], ['habitaciones', 'Habitaciones'], ['estadias', 'Estadías'], ['galeria', 'Galería'], ['preguntas', 'Preguntas']].map(([i, t, para]) => <a href={`#${i}`} data-para={para}>{t}</a>)}</nav>
+      <nav aria-label="Pie de página"><h3>Recorre</h3>{[['nosotros', 'Nosotros', 'personal'], ['empresas', 'Qué ofrecemos', 'empresa'], ['habitaciones', 'Sedes y tarifas'], ['estadias', 'Estadías'], ['ubicacion', 'Ubicaciones'], ['preguntas', 'Preguntas']].map(([i, t, para]) => <a href={`#${i}`} data-para={para}>{t}</a>)}</nav>
       <div><h3>Servicios</h3><a href="#servicios">Alimentación</a><a href="#servicios">Lavandería</a>{incluidos.filter((x) => x !== 'TV' && x !== 'Frigobar').map((x) => <a href="#servicios">{x}</a>)}</div>
-      <div><h3>Contacto</h3><a href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_pie">WhatsApp {hotel.telefono}</a><a href={`tel:${hotel.telefonoInternacional}`}>Llamar</a>{hotel.correo && <a href={`mailto:${hotel.correo}`}>{hotel.correo}</a>}<a href={mapa.ver} target="_blank" rel="noopener">{direccionCompleta}</a>{redes.map(([n, u]) => <a href={u} target="_blank" rel="noopener">{n}</a>)}</div>
+      <div><h3>Contacto</h3><a href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_pie">WhatsApp {hotel.telefono}</a><a href={`tel:${hotel.telefonoInternacional}`}>Llamar</a>{hotel.correo && <a href={`mailto:${hotel.correo}`}>{hotel.correo}</a>}{sedes.map((s) => <a href={mapaSede(s).ruta} target="_blank" rel="noopener">{s.nombre}{s.principal ? ' (principal)' : ''}</a>)}{redes.map(([n, u]) => <a href={u} target="_blank" rel="noopener">{n}</a>)}</div>
     </div>
     <div class="pie__marca" data-pie-marca><Logo class="pie__logo" /><svg viewBox="0 0 1000 152" role="img" aria-label={hotel.nombre}><text x="500" y="112" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs">Hoteles Sagitario</text></svg></div>
     <div class="pie__perfil"><span>Ver la web para</span><Perfil /></div>

@@ -92,7 +92,7 @@
 @media (min-width: 800px) {
   .ubicacion__mapa { height: min(86svh, 820px); }
   .ubicacion__capa { position: absolute; inset: 0; margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; padding-bottom: 0; }
-  .ubicacion__tarjeta { width: 410px; }
+  .ubicacion__tarjeta { width: 440px; max-height: calc(100% - 120px); overflow: auto; }
 }
 
 /* ── Preguntas ── */
@@ -167,3 +167,100 @@ html:not(.js) .flotante { translate: 0; visibility: visible; }
 .ubicacion__cochera .foto { aspect-ratio: 1; }
 .ubicacion__cochera p { font-size: 1rem; line-height: 1.4; }
 .ubicacion__cochera strong { display: block; }
+
+/* ── Sedes y tarifas ── */
+.sedes { background: var(--papel); }
+.sedes__cabeza { display: grid; gap: 22px; margin-bottom: clamp(36px, 4vw, 64px); }
+.sedes__cabeza p { max-width: 36em; color: var(--tinta-2); }
+.sedes__pestanas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); scrollbar-width: none; }
+.sedes__pestanas button { scroll-snap-align: start; display: grid; gap: 6px; text-align: left; padding: 22px 24px 24px; border: 0; border-radius: 0; background: var(--niebla); color: var(--tinta); cursor: pointer; transition: background-color .45s var(--fuera), color .45s var(--fuera); }
+.sedes__pestanas button:hover { background: #d9dfe3; }
+.sedes__pestanas [aria-selected=true] { background: var(--noche); color: var(--papel); }
+.sedes__calle { font-size: clamp(1.1rem, 1.3vw, 1.3rem); font-weight: 560; letter-spacing: -.012em; line-height: 1.25; }
+.sedes__marca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--t-chico); color: inherit; opacity: .78; }
+.sedes__marca b { font-weight: 600; padding: 1px 9px; background: var(--bronce); color: var(--noche); }
+.sedes__desde { margin-top: 6px; font-size: var(--t-chico); }
+.sedes__desde strong { font-size: 1.35rem; font-weight: 600; color: var(--caoba); }
+[aria-selected=true] .sedes__desde strong { color: var(--luz); }
+html:not(.js) .sedes__pestanas { display: none; }
+html:not(.js) .sede[hidden] { display: block; }
+
+.sede { padding-top: clamp(28px, 3vw, 48px); }
+html:not(.js) .sede + .sede { margin-top: var(--aire); }
+.sede__portada { display: grid; gap: clamp(24px, 3vw, 44px); }
+.sede__fachada { aspect-ratio: 4 / 5; }
+.sede__texto { display: grid; align-content: start; gap: 16px; }
+.sede__marca { font-size: var(--t-chico); font-weight: 600; color: var(--caoba); }
+.sede__nombre { font-size: clamp(1.9rem, 2.9vw, 3.1rem); font-weight: 310; font-stretch: 104%; letter-spacing: -.03em; line-height: 1.06; }
+.sede__ref { font-weight: 560; }
+.sede__desc { color: var(--tinta-2); max-width: 32em; }
+.sede__rasgos { display: grid; gap: 8px; margin: 4px 0 10px; }
+.sede__rasgos li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; align-items: baseline; }
+.sede__rasgos li::before { content: ''; width: 9px; height: 9px; background: var(--bronce); translate: 0 -2px; }
+
+.tarifario { align-self: start; background: var(--noche); color: var(--papel); padding: clamp(26px, 2.6vw, 40px); }
+.tarifario__cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.tarifario__cabeza p:first-child { font-size: clamp(1.6rem, 2vw, 2.1rem); font-weight: 300; font-stretch: 104%; letter-spacing: -.03em; color: var(--bronce); }
+.tarifario__marca { font-size: var(--t-chico); color: var(--claro-2); text-align: right; }
+.tarifario li { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 13px 0; }
+.tarifario li { padding-inline: 12px; margin-inline: -12px; }
+.tarifario li:nth-child(odd) { background: #ffffff0b; }
+.tarifario__hab { display: grid; font-size: 1.08rem; font-weight: 520; }
+.tarifario__hab small { font-size: .875rem; font-weight: 400; color: var(--claro-2); }
+.tarifario__precio { font-size: clamp(1.8rem, 2.2vw, 2.3rem); font-weight: 300; font-stretch: 104%; letter-spacing: -.02em; color: var(--luz); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tarifario__precio small { font-size: .5em; font-weight: 500; margin-right: 4px; color: var(--bronce); }
+.tarifario__nota { margin-top: 18px; font-size: .9rem; color: var(--claro-2); }
+.tarifario__promo { margin-top: 12px; padding: 12px 14px; background: var(--caoba); color: #fff; font-size: .95rem; font-weight: 520; line-height: 1.4; }
+
+.cuartos { display: grid; gap: clamp(64px, 8vw, 128px); margin-top: clamp(72px, 9vw, 140px); }
+.cuarto { display: grid; gap: 24px; align-items: center; }
+.cuarto__principal { aspect-ratio: 4 / 3; }
+.cuarto__principal.clip { aspect-ratio: 4 / 5; max-height: 86svh; }
+.cuarto__mas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 10px; }
+.cuarto__mas > * { aspect-ratio: 4 / 5; }
+.cuarto__datos { display: grid; align-content: center; gap: 12px; justify-items: start; }
+.cuarto__datos h4 { font-size: clamp(1.6rem, 2.3vw, 2.4rem); font-weight: 310; font-stretch: 104%; letter-spacing: -.03em; line-height: 1.08; margin: 0; }
+.cuarto__precio { font-size: var(--t-sub); color: var(--tinta-2); }
+.cuarto__precio strong { font-size: clamp(2rem, 2.6vw, 2.7rem); font-weight: 330; letter-spacing: -.02em; color: var(--caoba); margin-right: 6px; }
+.cuarto__cama { font-weight: 560; }
+.cuarto__desc { color: var(--tinta-2); max-width: 30em; margin-bottom: 8px; }
+
+.sede__mas { margin-top: clamp(72px, 9vw, 140px); }
+.sede__mas h4 { font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 330; letter-spacing: -.02em; margin: 0 0 22px; }
+.sede__mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr)); grid-auto-rows: clamp(190px, 17vw, 300px); grid-auto-flow: dense; gap: 10px; }
+.sede__mosaico > * { height: 100%; }
+.sede__mosaico .mosaico__video { grid-row: span 2; }
+.mosaico__cochera { position: relative; }
+.mosaico__cochera .foto { height: 100%; }
+.mosaico__cochera figcaption { position: absolute; inset: auto 0 0; padding: 30px 14px 12px; background: linear-gradient(transparent, #151c25d9); color: #fff; font-size: .9rem; line-height: 1.35; pointer-events: none; }
+.mosaico__cochera strong { display: block; }
+
+/* Recorridos en video */
+.clip { position: relative; overflow: hidden; background: var(--pizarra); }
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip figcaption { position: absolute; inset: auto 0 0; padding: 34px 14px 12px; background: linear-gradient(transparent, #151c25c4); color: #fff; font-size: .875rem; font-weight: 520; pointer-events: none; }
+.clip figcaption::before { content: ''; display: inline-block; width: 0; height: 0; margin-right: 8px; border-left: 8px solid var(--bronce); border-block: 5px solid transparent; }
+
+@media (min-width: 900px) {
+  .sede__portada { grid-template-columns: 1.05fr 1fr; align-items: start; }
+  .sede__fachada { grid-row: span 2; aspect-ratio: auto; height: 100%; min-height: 640px; }
+  .cuarto { grid-template-columns: 7fr 5fr; gap: clamp(36px, 5vw, 96px); }
+  .cuarto--inversa .cuarto__medios { order: 2; }
+}
+@media (min-width: 1300px) {
+  .sede__portada { grid-template-columns: 1.1fr .9fr 1fr; }
+  .sede__fachada { grid-row: auto; min-height: 0; aspect-ratio: 4 / 5; height: auto; }
+}
+
+/* Ubicaciones */
+.ubicacion__sedes { display: grid; gap: 8px; }
+.ubicacion__sedes li { display: grid; gap: 2px; }
+.ubicacion__sede { display: grid; gap: 2px; width: 100%; padding: 12px 14px; border: 0; border-radius: 0; background: var(--niebla); text-align: left; cursor: pointer; transition: background-color .3s; }
+.ubicacion__sede strong { font-weight: 600; }
+.ubicacion__sede span, .ubicacion__sede small { font-size: .9rem; color: var(--tinta-2); }
+.ubicacion__sede[aria-pressed=true] { background: var(--noche); color: #fff; }
+.ubicacion__sede[aria-pressed=true] :is(span, small) { color: var(--claro-2); }
+.ubicacion__sedes .enlace { justify-self: start; font-size: .95rem; padding-block: 4px; }
+.resumen__promo { margin-top: 18px; padding: 12px 14px; background: var(--caoba); font-weight: 520; }
+.sede__mosaico--pocos { grid-template-columns: repeat(auto-fill, minmax(min(46%, 260px), 340px)); grid-auto-rows: auto; }
+.sede__mosaico--pocos > * { height: auto; aspect-ratio: 9 / 16; grid-row: auto !important; }

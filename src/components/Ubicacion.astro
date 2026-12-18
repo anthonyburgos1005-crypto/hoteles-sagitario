@@ -1,19 +1,25 @@
 ---
-import BotonFoto from './BotonFoto.astro';
-import { hotel, mapa, wa, mensajes, cochera } from '../config/hotel.js';
-const h = hotel.horarios;
+// Las tres sedes en el mapa: al elegir una, el mapa se mueve a ella (scripts/ubicacion.js).
+import { hotel, wa, mensajes, sedes, mapaSede } from '../config/hotel.js';
+const h = hotel.horarios, principal = sedes[0];
 ---
 <section class="ubicacion" id="ubicacion">
-  <iframe class="ubicacion__mapa" src={mapa.incrustado} title={`Mapa de ${hotel.nombre} en Google Maps`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <iframe class="ubicacion__mapa" src={mapaSede(principal).incrustado} title={`Mapa de la sede ${principal.nombre}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-mapa></iframe>
   <div class="contenedor ubicacion__capa"><div class="ubicacion__tarjeta" data-entra>
-    <h2>Estamos en Moquegua</h2>
-    <p class="ubicacion__ref">{hotel.direccion.referencia}</p>
-    <address>{hotel.direccion.calle}<br />{hotel.direccion.ciudad}, {hotel.direccion.pais}, {hotel.direccion.codigoPostal}</address>
+    <h2>Nuestras sedes en Moquegua</h2>
+    <ul class="ubicacion__sedes">
+      {sedes.map((s, i) => (
+        <li>
+          <button type="button" class="ubicacion__sede" aria-pressed={i === 0 ? 'true' : 'false'} data-ver-sede={s.id} data-mapa-src={mapaSede(s).incrustado} data-mapa-titulo={`Mapa de la sede ${s.nombre}`}>
+            <strong>{s.nombre}</strong><span>{s.marca}{s.principal ? ', sede principal' : ''}</span><small>{s.referencia}</small>
+          </button>
+          <a class="enlace" href={mapaSede(s).ruta} target="_blank" rel="noopener" data-evento="como_llegar">Cómo llegar<span class="oculto"> a {s.nombre}</span></a>
+        </li>
+      ))}
+    </ul>
     <p><a class="enlace" href={`tel:${hotel.telefonoInternacional}`} data-evento="llamada">{hotel.telefono}</a></p>
     {hotel.correo && <p><a class="enlace" href={`mailto:${hotel.correo}`}>{hotel.correo}</a></p>}
     {(h.recepcion || h.ingreso || h.salida) && <dl>{h.recepcion && <div><dt>Recepción</dt><dd>{h.recepcion}</dd></div>}{h.ingreso && <div><dt>Ingreso</dt><dd>desde {h.ingreso}</dd></div>}{h.salida && <div><dt>Salida</dt><dd>hasta {h.salida}</dd></div>}</dl>}
-    <div class="ubicacion__cochera"><BotonFoto nombre={cochera.foto} grupo="cochera" sizes="120px" /><p><strong>{cochera.nombre}</strong>{cochera.lugar}</p></div>
-    <a class="btn" href={mapa.ruta} target="_blank" rel="noopener" data-evento="como_llegar">Cómo llegar</a>
     <a class="btn btn--tono" href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_ubicacion">Escribir por WhatsApp</a>
   </div></div>
 </section>

@@ -7,9 +7,11 @@ export const enlaceWhatsApp = (texto) => `https://wa.me/${config().whatsapp}?tex
 
 const linea = (t, v) => (v ? `${t}: ${v}\n` : '');
 const fechas = (d) => `${linea('Ingreso', bonita(d.ingreso))}${linea('Salida', bonita(d.salida))}${linea('Estadía', nNoches(noches(d.ingreso, d.salida)))}`;
+const sedeDe = (d) => (d.sede ? JSON.parse(document.querySelector('[data-resumen]')?.dataset.sedes ?? '{}')[d.sede] ?? d.sede : '');
+const tipoDe = (d) => (d.tipo ? JSON.parse(document.querySelector('[data-resumen]').dataset.precios)[d.tipo]?.nombre : '');
 const redactar = {
-  reserva: (d) => `Hola, Hoteles Sagitario. Quisiera consultar disponibilidad.\n\n${linea('Nombre', d.nombre)}${linea('Celular', d.celular)}${linea('Correo', d.correo)}${fechas(d)}${linea('Huéspedes', d.huespedes)}${linea('Habitaciones', d.habitaciones)}${linea('Habitación de interés', d.tipo)}${linea('Tarifa de referencia', document.querySelector('[data-r=tarifa]')?.textContent)}${linea('Motivo', d.motivo)}${linea('Alimentación', d.alimentacion)}${linea('Lavandería', d.lavanderia)}${linea('Comentarios', d.comentarios)}\nQuedo a la espera de su confirmación.`,
-  empresa: (d) => `Hola, Hoteles Sagitario. Solicito una propuesta corporativa de alojamiento.\n\n${linea('Empresa', d.empresa)}${linea('Contacto', d.contacto)}${linea('Trabajadores', d.trabajadores)}${fechas(d)}${linea('Alimentación', d.alimentacion)}${linea('Observaciones', d.observaciones)}\nQuedo a la espera de su propuesta.`,
+  reserva: (d) => `Hola, Hoteles Sagitario. Quisiera una cotización.\n\n${linea('Nombre', d.nombre)}${linea('Celular', d.celular)}${linea('Correo para la cotización', d.correo)}${linea('Sede', sedeDe(d) || 'Cualquiera')}${fechas(d)}${linea('Huéspedes', d.huespedes)}${linea('Habitaciones', d.habitaciones)}${linea('Habitación de interés', tipoDe(d))}${linea('Tarifa de referencia', document.querySelector('[data-r=tarifa]')?.textContent)}${linea('Motivo', d.motivo)}${linea('Alimentación', d.alimentacion)}${linea('Lavandería', d.lavanderia)}${linea('Comentarios', d.comentarios)}\nPor favor, envíenme la cotización a mi correo. Quedo a la espera.`,
+  empresa: (d) => `Hola, Hoteles Sagitario. Solicito una propuesta corporativa de alojamiento.\n\n${linea('Empresa', d.empresa)}${linea('Contacto', d.contacto)}${linea('Correo para la propuesta', d.correo)}${linea('Sede preferida', { moquegua: 'Calle Moquegua 369', libertad: 'Calle Libertad 676', urquieta: 'Calle Mariano Lino Urquieta 336' }[d.sede] || 'La que convenga')}${linea('Trabajadores', d.trabajadores)}${fechas(d)}${linea('Alimentación', d.alimentacion)}${linea('Observaciones', d.observaciones)}\nPor favor, envíenme la propuesta a mi correo. Quedo a la espera.`,
 };
 
 /* Punto único de envío. Cuando exista un sistema de reservas o PMS, basta con poner su
@@ -26,7 +28,7 @@ async function enviar(tipo, datos) {
   return { via: 'whatsapp', url };
 }
 
-const faltan = { ingreso: 'Elige la fecha de ingreso.', salida: 'Elige la fecha de salida.', nombre: 'Escribe tu nombre.', celular: 'Escribe tu número de celular.', empresa: 'Escribe el nombre de la empresa.', contacto: 'Escribe con quién coordinamos.', trabajadores: 'Indica cuántos trabajadores son.' };
+const faltan = { ingreso: 'Elige la fecha de ingreso.', salida: 'Elige la fecha de salida.', nombre: 'Escribe tu nombre.', celular: 'Escribe tu número de celular.', empresa: 'Escribe el nombre de la empresa.', contacto: 'Escribe con quién coordinamos.', correo: 'Escribe tu correo: ahí te enviamos la cotización.', trabajadores: 'Indica cuántos trabajadores son.' };
 function revisar(campo, form) {
   const v = campo.value.trim(), n = campo.name;
   if (campo.validity.badInput) return campo.type === 'date' ? 'Revisa la fecha.' : 'Escribe solo números.';
@@ -53,12 +55,14 @@ function resumen(form) {
   poner('noches', n > 0 ? String(n) : ''); poner('noches-texto', n > 0 ? (n === 1 ? 'noche de descanso' : 'noches de descanso') : 'Elige tus fechas');
   poner('ingreso', bonita(d.ingreso) || 'Por elegir'); poner('salida', bonita(d.salida) || 'Por elegir');
   poner('personas', `${plural(d.huespedes, 'huésped', 'huéspedes')}, ${plural(d.habitaciones, 'habitación', 'habitaciones')}`);
-  poner('tipo', d.tipo); poner('motivo', d.motivo);
+  const precios = JSON.parse(caja.dataset.precios), elegido = precios[d.tipo], sedes = JSON.parse(caja.dataset.sedes);
+  poner('sede', d.sede ? sedes[d.sede] : elegido ? sedes[elegido.sede] : 'Cualquiera'); poner('tipo', elegido?.nombre ?? 'Aún no lo sé'); poner('motivo', d.motivo);
   // Tarifa de referencia: precio por noche de la tarjeta del hotel × noches × habitaciones. La confirma el hotel.
-  const precios = JSON.parse(caja.dataset.precios), p = precios[d.tipo], hab = Math.max(1, Number(d.habitaciones) || 1), minimo = Math.min(...Object.values(precios).filter(Boolean));
+  const p = elegido?.precio, hab = Math.max(1, Number(d.habitaciones) || 1), lista = Object.values(precios).filter((x) => !d.sede || x.sede === d.sede), minimo = Math.min(...lista.map((x) => x.precio));
   poner('tarifa', p ? (n > 0 ? `S/ ${p * n * hab} por ${n === 1 ? 'la noche' : `${n} noches`}${hab > 1 ? ` y ${hab} habitaciones` : ''}` : `S/ ${p} por noche`) : `Desde S/ ${minimo} por noche`);
   const s = [d.alimentacion !== 'No' && 'alimentación', d.lavanderia !== 'No' && 'lavandería'].filter(Boolean).join(' y ');
-  const fotos = [...caja.querySelectorAll('[data-foto-tipo]')], elegida = fotos.find((f) => f.dataset.fotoTipo === d.tipo) ?? fotos[0];
+  const promo = caja.querySelector('[data-r=promo]'); promo.hidden = !(n >= 7); if (n >= 7) poner('promo', `Para ${n} noches tenemos promociones y ofertas: te las incluimos en la cotización.`);
+  const fotos = [...caja.querySelectorAll('[data-foto-tipo], [data-foto-sede]')], sedeVista = d.sede || elegido?.sede, elegida = (d.tipo && fotos.find((f) => f.dataset.fotoTipo === d.tipo)) || (sedeVista && fotos.find((f) => f.dataset.fotoSede === sedeVista)) || fotos[0];
   fotos.forEach((f) => f.classList.toggle('activa', f === elegida));
   poner('servicios', s ? `Hospedaje, ${s}` : 'Solo hospedaje');
 }
@@ -106,5 +110,17 @@ export function iniciarFormularios() {
       document.querySelector('.cabecera__reservar').click();
     });
   });
-  document.querySelectorAll('[data-elegir]').forEach((a) => a.addEventListener('click', () => { if (perfil() === 'empresa') { const o = document.getElementById('e-observaciones'), t = `Interés: ${a.dataset.elegir.toLowerCase()}.`; if (!o.value.includes(t)) o.value = `${o.value} ${t}`.trim(); return; } const s = document.getElementById('r-tipo'); s.value = a.dataset.elegir; s.dispatchEvent(new Event('input', { bubbles: true })); }));
+  // Elegir una habitación o una sede desde las fichas de las sedes llena el formulario del perfil.
+  const llenar = (sede, tipo, texto) => {
+    if (perfil() === 'empresa') { const s = document.getElementById('e-sede'); if (s) s.value = sede; if (texto) { const o = document.getElementById('e-observaciones'), t = `Interés: ${texto}.`; if (!o.value.includes(t)) o.value = `${o.value} ${t}`.trim(); } return; }
+    const s = document.getElementById('r-sede'), t = document.getElementById('r-tipo');
+    s.value = sede; if (tipo !== undefined) t.value = tipo; else if (t.value && !t.value.startsWith(`${sede}|`)) t.value = '';
+    s.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  document.querySelectorAll('[data-elegir]').forEach((a) => a.addEventListener('click', () => llenar(a.dataset.elegir.split('|')[0], a.dataset.elegir, a.dataset.elegirTexto)));
+  document.querySelectorAll('[data-cotizar-sede]').forEach((a) => a.addEventListener('click', () => llenar(a.dataset.cotizarSede)));
+  // Una habitación elegida define la sede; una sede elegida limpia la habitación de otra sede.
+  const rs = document.getElementById('r-sede'), rt = document.getElementById('r-tipo');
+  rt?.addEventListener('change', () => { if (rt.value) rs.value = rt.value.split('|')[0]; });
+  rs?.addEventListener('change', () => { if (rt.value && rs.value && !rt.value.startsWith(`${rs.value}|`)) rt.value = ''; });
 }

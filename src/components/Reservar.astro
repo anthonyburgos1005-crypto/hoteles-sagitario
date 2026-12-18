@@ -2,14 +2,17 @@
 import Muro from './Muro.astro';
 import Campo from './Campo.astro';
 import Foto from './Foto.astro';
-import { habitaciones } from '../config/hotel.js';
+import { habitaciones, sedes, soles, desde, promociones } from '../config/hotel.js';
+const precios = Object.fromEntries(habitaciones.map((h) => [h.valor, { precio: h.precio, nombre: `Habitación ${h.nombre}`, sede: h.sede }]));
+const nombresSede = Object.fromEntries(sedes.map((s) => [s.id, s.nombre]));
+const minimo = Math.min(...habitaciones.map((h) => h.precio));
 const numeros = (n, uno, varios) => Array.from({ length: n }, (_, i) => ({ valor: String(i + 1), texto: `${i + 1} ${i ? varios : uno}` }));
 const si = ['No', 'Sí', 'Quiero más información'];
 ---
 <section class="reservar seccion" id="reservar" data-para="personal">
   <Muro tono="claro" />
   <div class="contenedor">
-    <div class="reservar__cabeza"><h2 data-titulo>Consulta tu habitación</h2><p data-entra>Cuéntanos cuándo llegas y qué necesitas. Es una solicitud de disponibilidad: el hotel te responde por WhatsApp para confirmarla.</p></div>
+    <div class="reservar__cabeza"><h2 data-titulo>Pide tu cotización</h2><p data-entra>Elige la sede, tus fechas y deja tu correo: el hotel te envía la cotización a ese correo y confirma la disponibilidad por WhatsApp. {promociones}</p></div>
     <div class="reservar__marco">
       <form class="formulario" data-formulario="reserva" novalidate data-entra>
         <fieldset><legend>Tu estadía</legend>
@@ -17,7 +20,15 @@ const si = ['No', 'Sí', 'Quiero más información'];
           <Campo etiqueta="Fecha de salida" nombre="salida" tipo="date" />
           <Campo etiqueta="Huéspedes" nombre="huespedes" tipo="number" min="1" max="100" value="1" inputmode="numeric" />
           <Campo etiqueta="Habitaciones" nombre="habitaciones" tipo="number" min="1" max="50" value="1" inputmode="numeric" />
-          <Campo etiqueta="Habitación de interés" nombre="tipo" opciones={['Aún no lo sé', ...habitaciones.map((h) => h.nombre)]} ancho="todo" />
+          <Campo etiqueta="Sede" nombre="sede" opciones={[{ valor: '', texto: 'Cualquiera, la que tenga disponibilidad' }, ...sedes.map((s) => ({ valor: s.id, texto: `${s.nombre}, desde ${soles(desde(s))}` }))]} ancho="todo" opcional />
+          <div class="campo campo--todo">
+            <label for="r-tipo">Habitación de interés</label>
+            <select id="r-tipo" name="tipo" aria-describedby="r-tipo-error">
+              <option value="">Aún no lo sé</option>
+              {sedes.map((s) => <optgroup label={s.nombre} data-grupo-sede={s.id}>{s.habitaciones.map((h) => <option value={`${s.id}|${h.id}`}>{h.nombre}, {soles(h.precio)} la noche</option>)}</optgroup>)}
+            </select>
+            <p class="campo__error" id="r-tipo-error" aria-live="polite"></p>
+          </div>
         </fieldset>
         <fieldset class="formulario__motivo"><legend>Motivo del viaje</legend>
           <div class="pastillas">{['Turismo', 'Trabajo', 'Negocios', 'Otro'].map((m, i) => <label><input type="radio" name="motivo" value={m} checked={!i} /><span>{m}</span></label>)}</div>
@@ -27,22 +38,23 @@ const si = ['No', 'Sí', 'Quiero más información'];
         <fieldset><legend>Tus datos</legend>
           <Campo etiqueta="Nombre completo" nombre="nombre" autocomplete="name" ancho="todo" />
           <Campo etiqueta="Celular" nombre="celular" tipo="tel" autocomplete="tel" inputmode="tel" />
-          <Campo etiqueta="Correo" nombre="correo" tipo="email" autocomplete="email" opcional />
+          <Campo etiqueta="Correo para la cotización" nombre="correo" tipo="email" autocomplete="email" inputmode="email" />
           <Campo etiqueta="Comentarios" nombre="comentarios" tipo="area" opcional ancho="todo" />
         </fieldset>
         <button class="btn formulario__enviar" type="submit">Enviar solicitud por WhatsApp</button>
         <p class="formulario__estado" data-estado role="status"></p>
         <p class="formulario__nota">Tus datos solo se usan para escribir el mensaje. Esta página no los guarda.</p>
       </form>
-      <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen data-precios={JSON.stringify(Object.fromEntries(habitaciones.map((h) => [h.nombre, h.precio])))}>
-        <div class="resumen__fotos">{habitaciones.map((h, i) => <div class:list={{ activa: i === 0 }} data-foto-tipo={h.nombre}><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}</div>
+      <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen data-precios={JSON.stringify(precios)} data-sedes={JSON.stringify(nombresSede)}>
+        <div class="resumen__fotos">{sedes.map((s, i) => <div class:list={{ activa: i === 0 }} data-foto-sede={s.id}><Foto nombre={s.fachada} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}{habitaciones.filter((h) => h.fotos[0]).map((h) => <div data-foto-tipo={h.valor}><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}</div>
         <p class="resumen__noches"><strong data-r="noches"></strong><span data-r="noches-texto">Elige tus fechas</span></p>
         <dl>
           <div><dt>Ingreso</dt><dd data-r="ingreso">Por elegir</dd></div><div><dt>Salida</dt><dd data-r="salida">Por elegir</dd></div>
-          <div><dt>Para</dt><dd data-r="personas">1 huésped, 1 habitación</dd></div><div><dt>Habitación</dt><dd data-r="tipo">Aún no lo sé</dd></div><div><dt>Referencia</dt><dd data-r="tarifa">Desde S/ {Math.min(...habitaciones.map((h) => h.precio ?? Infinity))} por noche</dd></div>
+          <div><dt>Para</dt><dd data-r="personas">1 huésped, 1 habitación</dd></div><div><dt>Sede</dt><dd data-r="sede">Cualquiera</dd></div><div><dt>Habitación</dt><dd data-r="tipo">Aún no lo sé</dd></div><div><dt>Referencia</dt><dd data-r="tarifa">Desde S/ {minimo} por noche</dd></div>
           <div><dt>Motivo</dt><dd data-r="motivo">Turismo</dd></div><div><dt>Servicios</dt><dd data-r="servicios">Solo hospedaje</dd></div>
         </dl>
-        <p class="resumen__estado">Pendiente de confirmación del hotel. No se realiza ningún cobro en esta página.</p>
+        <p class="resumen__promo" data-r="promo" hidden></p>
+        <p class="resumen__estado">La cotización llega a tu correo. No se realiza ningún cobro en esta página; la estadía se paga por adelantado en el hotel.</p>
       </aside>
     </div>
   </div>

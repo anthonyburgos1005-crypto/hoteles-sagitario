@@ -43,3 +43,10 @@ La taza de café y las toallas son imágenes digitales, no fotografías del hote
 
     npm run bodegones   vuelve a generarlas en 4K (necesita Google Chrome y tarjeta gráfica)
     npm run compartir   imagen que se ve al compartir el enlace
+
+## Sedes, tarifas, fotos y videos
+
+- Las tres sedes, sus habitaciones y precios están en `src/config/hotel.js`, en `sedes`. Cada sede tiene sus propias fotos y videos, que nunca se mezclan con las de otra.
+- `node herramientas/realzar-fotos.mjs [nombre]` retoca las fotos de las sedes (recorte, papeles borrados, luz, color, nitidez) desde `/fuentes`.
+- `node herramientas/editar-videos.mjs "<carpeta de videos>" [nombre]` edita los recorridos en video (tramo, luz, color, nitidez, acercamiento lento y fundidos).
+- `node herramientas/tarifario-pdf.mjs` genera `public/tarifarios-hoteles-sagitario.pdf`, una página por sede, con los mismos precios de la web.

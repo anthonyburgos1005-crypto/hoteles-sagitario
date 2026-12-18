@@ -1,0 +1,16 @@
+---
+// Recorrido corto, en silencio y en bucle. Se reproduce solo cuando está a la vista (scripts/videos.js).
+import { getImage } from 'astro:assets';
+const videos = import.meta.glob('../assets/videos/*.mp4', { eager: true, query: '?url', import: 'default' });
+const portadas = import.meta.glob('../assets/videos/*.jpg', { eager: true });
+const { nombre, texto, class: clase } = Astro.props;
+const url = Object.entries(videos).find(([k]) => k.endsWith(`/${nombre}.mp4`))?.[1];
+const portada = Object.entries(portadas).find(([k]) => k.endsWith(`/${nombre}.jpg`))?.[1].default;
+const p = portada && (await getImage({ src: portada, width: 540, quality: 74, format: 'webp' }));
+---
+{url && (
+  <figure class:list={['clip', clase]}>
+    <video muted loop playsinline preload="none" poster={p?.src} width="720" height="1280" data-clip aria-label={texto}><source src={url} type="video/mp4" /></video>
+    <figcaption>{texto}</figcaption>
+  </figure>
+)}

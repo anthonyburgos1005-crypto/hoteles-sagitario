@@ -79,3 +79,18 @@ await rec('13.jpg', 42, 394, 656, 490, 'tarjeta-doble');
 await rec('14.jpg', 42, 238, 656, 490, 'tarjeta-king');
 // cochera: se deja fuera el letrero del local vecino
 await rec('15.jpg', 190, 412, 511, 492, 'cochera');
+// sedes: fotos enviadas por el hotel (celular, 1200 × 1600)
+await rec('u-simple.jpg', 0, 60, 1200, 1540, 'u-simple');
+await rec('u-doble.jpg', 0, 0, 1600, 1200, 'u-doble');
+await rec('u-doble-2.jpg', 0, 0, 1200, 1600, 'u-doble-2');
+await rec('u-matrimonial.jpg', 0, 0, 1200, 1600, 'u-matrimonial');
+await rec('u-matrimonial-2.jpg', 0, 0, 1200, 1600, 'u-matrimonial-2');
+await rec('u-familiar.jpg', 0, 0, 1600, 1200, 'u-familiar');
+await rec('u-familiar-2.jpg', 0, 0, 1200, 1600, 'u-familiar-2');
+await rec('u-familiar-3.jpg', 0, 0, 1200, 1600, 'u-familiar-3');
+await rec('u-fachada.jpg', 0, 0, 1200, 1600, 'u-fachada');
+await rec('l-matrimonial.jpg', 0, 0, 1200, 1600, 'l-matrimonial');
+await rec('l-matrimonial-2.jpg', 0, 0, 1200, 1600, 'l-matrimonial-2');
+await rec('l-simple.jpg', 0, 0, 1600, 1200, 'l-simple');
+// recepción: se deja fuera la cabeza de la recepcionista
+await rec('l-recepcion.jpg', 0, 300, 1200, 1020, 'l-recepcion');
