@@ -23,7 +23,7 @@ export const hotel = {
   coordenadas: null, // ← COMPLETAR: { lat: -17.19, lng: -70.93 } copiadas desde Google Maps
 
   // ── Dominio definitivo (necesario para Google y para compartir) ───
-  dominio: 'https://anthonyburgos1005-crypto.github.io/hoteles-sagitario', // ← Al tener dominio propio: 'https://www.tudominio.com'
+  dominio: 'https://hotelessagitario.com', // dominio propio (comprado en Porkbun, conectado a GitHub Pages)
 
   // ── Redes oficiales. Solo aparecen las que tengan enlace ──────────
   redes: {

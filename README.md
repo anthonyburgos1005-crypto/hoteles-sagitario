@@ -27,13 +27,13 @@ La portada usa dos encuadres propios en `src/assets/portada`: `ancha.jpg` (compu
 No ejecutes `npm run fotos` después: volvería a crear las fotos a partir de los archivos originales de `fuentes`.
 
 ## Publicar
-La web está en https://anthonyburgos1005-crypto.github.io/hoteles-sagitario/ y se actualiza sola en un par de minutos cada vez que se sube un cambio a GitHub.
+La web está en https://hotelessagitario.com y se actualiza sola en un par de minutos cada vez que se sube un cambio a GitHub. La dirección anterior (anthonyburgos1005-crypto.github.io/hoteles-sagitario) lleva al dominio.
 
-### Conectar un dominio propio
-1. En GitHub: Settings → Pages → Custom domain, escribe el dominio y guarda.
-2. Donde compraste el dominio, apunta `www` con un registro CNAME a `anthonyburgos1005-crypto.github.io`.
-3. Cambia `dominio` en `src/config/hotel.js` por el nuevo (`https://www.tudominio.com`) y sube el cambio.
-4. Activa "Enforce HTTPS" en GitHub y registra el sitio en Google Search Console.
+### Dominio
+- hotelessagitario.com está registrado en Porkbun (vence el 18 de diciembre de 2027, con renovación automática).
+- DNS en Porkbun: cuatro registros A del dominio a 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y un CNAME de `www` a `anthonyburgos1005-crypto.github.io`.
+- En GitHub: Settings → Pages → Custom domain = hotelessagitario.com, con "Enforce HTTPS".
+- `dominio` en `src/config/hotel.js` debe coincidir con el dominio.
 
 ## Conectar un sistema de reservas
 En `hotel.js`, `integraciones.reservasEndpoint` acepta la dirección https que recibirá cada solicitud en JSON. Con `null`, las solicitudes salen por WhatsApp.
