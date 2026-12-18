@@ -6,7 +6,7 @@ const portadas = import.meta.glob('../assets/videos/*.jpg', { eager: true });
 const { nombre, texto, class: clase } = Astro.props;
 const url = Object.entries(videos).find(([k]) => k.endsWith(`/${nombre}.mp4`))?.[1];
 const portada = Object.entries(portadas).find(([k]) => k.endsWith(`/${nombre}.jpg`))?.[1].default;
-const p = portada && (await getImage({ src: portada, width: 540, quality: 74, format: 'webp' }));
+const p = portada && (await getImage({ src: portada, width: 720, quality: 82, format: 'webp' }));
 ---
 {url && (
   <figure class:list={['clip', clase]}>

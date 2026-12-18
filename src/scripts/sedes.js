@@ -22,6 +22,8 @@ export function iniciarSedes() {
     if (j === undefined) return;
     e.preventDefault(); mostrarSede(pestanas[(j + pestanas.length) % pestanas.length].dataset.pestana, { foco: true });
   });
+  // Un enlace a una sede (las fachadas de la portada) la muestra antes de que la página baje hasta ella.
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#sede-"]'); if (a) mostrarSede(a.hash.slice(6)); }, true);
   const desdeHash = () => { const m = location.hash.match(/^#sede-(\w+)/); if (m) mostrarSede(m[1]); };
   addEventListener('hashchange', desdeHash); desdeHash();
 }

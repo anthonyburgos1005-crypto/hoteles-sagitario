@@ -69,16 +69,16 @@ export const sedes = [
     descripcion: 'Nuestra sede principal, en pleno centro. Habitaciones amplias con pisos claros, baño propio y balcones que miran a la ciudad.',
     rasgos: ['A una cuadra de la Plaza de Armas', 'Cochera exterior en Jr. Moquegua, a media cuadra', 'Habitaciones con baño propio'],
     fachada: 'm-fachada',
-    galeria: ['m-fachada-alta', 'm-balcon', 'm-patchwork', 'm-azul', 'm-sofa', 'm-roja', 'm-beige', 'm-toalla', 'm-flores'],
+    galeria: ['m-fachada-alta', 'm-balcon', 'm-toalla', 'm-flores'],
     videos: ['m-bano'],
-    cochera: { lugar: 'Jr. Moquegua, a media cuadra del hotel', foto: 'cochera' },
+    cochera: { lugar: 'Jr. Moquegua, a media cuadra del hotel' },
     notas: [adelantado],
     habitaciones: [
       { id: 'individual', nombre: 'Individual', precio: 100, cama: 'Una cama', capacidad: '1 persona', descripcion: 'Para quien viaja solo: cama con cabecera de madera, cortinas amplias y baño propio.', fotos: ['m-individual', 'm-individual-2'], video: 'm-individual' },
-      { id: 'matrimonial', nombre: 'Matrimonial', precio: 120, cama: 'Una cama de 2 plazas', capacidad: '2 personas', descripcion: 'Cama de 2 plazas con cabecera de madera, luces de lectura y velador. Tranquila para una pareja.', fotos: ['tarjeta-matrimonial', 'habitacion-una-cama', 'detalle-cama-toallas'] },
-      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'tarjeta-king', 'm-king-3'], video: 'm-king' },
+      { id: 'matrimonial', nombre: 'Matrimonial', precio: 120, cama: 'Una cama de 2 plazas', capacidad: '2 personas', descripcion: 'Cama de 2 plazas con cabecera de madera, luces de lectura y velador. Tranquila para una pareja.', fotos: [] },
+      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'm-king-3', 'm-patchwork', 'm-azul', 'm-sofa', 'm-roja', 'm-beige'], video: 'm-king' },
       { id: 'doble', nombre: 'Doble', precio: 180, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas con su velador, para viajar con un amigo, un familiar o un compañero de trabajo.', fotos: ['m-doble', 'm-doble-2'], video: 'm-doble' },
-      { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 180, cama: 'Dos camas de 2 plazas', capacidad: null, descripcion: 'Dos camas de 2 plazas para familias o grupos pequeños.', fotos: ['tarjeta-doble', 'habitacion-dos-camas'] },
+      { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 180, cama: 'Dos camas de 2 plazas', capacidad: null, descripcion: 'Dos camas de 2 plazas para familias o grupos pequeños.', fotos: [] },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const sedes = [
     descripcion: 'Edificio moderno de fachada de vidrio, con ascensor y vista a los cerros de Moquegua desde los pisos altos.',
     rasgos: ['Cochera en el mismo edificio', 'Ascensor', 'Vista a los cerros desde los pisos altos'],
     fachada: 'l-fachada',
-    galeria: [],
+    galeria: ['l-recepcion'],
     videos: ['l-recorrido', 'l-matrimonial-2'],
     notas: [adelantado],
     habitaciones: [
@@ -133,7 +133,7 @@ export const habitaciones = sedes.flatMap((s) => s.habitaciones.map((h) => ({ ..
 export const promociones = 'Por estadías largas tenemos promociones y ofertas: pregúntanos al cotizar.';
 
 /* ── COCHERA (sede principal) ───────────────────────────────────────── */
-export const cochera = { nombre: 'Cochera exterior', lugar: 'Jr. Moquegua, a media cuadra del hotel', foto: 'cochera' };
+export const cochera = { nombre: 'Cochera exterior', lugar: 'Jr. Moquegua, a media cuadra del hotel' };
 
 /* ── SERVICIOS ADICIONALES ─────────────────────────────────────────────
    Tomados del afiche del hotel ("Incluye: ascensor, desayuno, cochera,
@@ -144,21 +144,6 @@ export const incluidos = ['Desayuno', 'Wifi', 'Cochera exterior', 'Ascensor', 'T
    Los archivos están en src/assets/fotos. Para cambiar una foto,
    reemplaza el archivo conservando su nombre.                           */
 export const textoFotos = {
-  'habitacion-cama-grande': 'Habitación con cama grande, ropero de madera y frigobar',
-  'habitacion-una-cama': 'Habitación con una cama, mesa y silla de madera',
-  'habitacion-una-cama-vertical': 'Cama con cabecera de madera junto a la ventana',
-  'habitacion-dos-camas': 'Habitación con dos camas, escritorio y cortinas',
-  'habitacion-dos-camas-cuadros': 'Dos camas con cubrecamas a cuadros y cuadro de paisaje',
-  'habitacion-ventana-escritorio': 'Habitación con ventanas amplias y escritorio',
-  'detalle-cama-toallas': 'Cama preparada con toallas dobladas en forma de corazón',
-  'detalle-cuadro': 'Cama tendida, lámpara encendida y cuadro en la pared',
-  'detalle-dos-camas': 'Dos camas tendidas con cabeceras de madera',
-  'detalle-cama': 'Cama grande con almohadas y lámpara de lectura',
-  'detalle-ropero': 'Ropero de madera con espejo y cajones',
-  'tarjeta-king': 'Habitación King con cama de 3 plazas y cabecera tapizada',
-  'tarjeta-matrimonial': 'Habitación Matrimonial con cama de 2 plazas y luces de lectura',
-  'tarjeta-doble': 'Habitación Doble Familiar con dos camas de 2 plazas',
-  cochera: 'Portón de la cochera exterior en Jr. Moquegua, de noche',
   'm-fachada': 'Fachada de la sede de Calle Moquegua 369 con el letrero de Sagitario Hotels',
   'm-fachada-alta': 'Balcones de madera de la sede de Calle Moquegua 369',
   'm-individual': 'Habitación Individual de la sede Calle Moquegua',
@@ -176,6 +161,7 @@ export const textoFotos = {
   'm-balcon': 'Vista desde el balcón de la sede Calle Moquegua',
   'm-toalla': 'Toalla bordada de Suite Sagitario',
   'm-flores': 'Arreglo de plantas en la sede Calle Moquegua',
+  'l-recepcion': 'Recepción del Hotel Gran Sagitario, Calle Libertad 676',
   'l-fachada': 'Fachada de vidrio de la sede Calle Libertad 676 con su cochera',
   'l-simple': 'Habitación Simple de la sede Calle Libertad',
   'l-matrimonial': 'Habitación Matrimonial de la sede Calle Libertad',
@@ -189,18 +175,9 @@ export const textoFotos = {
   'u-familiar': 'Habitación Doble Familiar del Hostal Sagitario II',
   'u-familiar-2': 'Dos camas de la habitación Doble Familiar',
   'u-familiar-3': 'Cama con toallas en la habitación Doble Familiar',
-  letrero: 'Letrero de Sagitario Hotels en la entrada',
-  fachada: 'Fachada de Hoteles Sagitario con balcones de madera',
 };
 
 // Galería por filas: [foto, proporción ancho/alto]. Cada fila se ajusta sola a todo el ancho.
-export const galeria = [
-  [['tarjeta-king', 1.34], ['fachada', 0.82], ['tarjeta-matrimonial', 1.34]],
-  [['letrero', 1.35], ['habitacion-una-cama-vertical', 0.74], ['habitacion-dos-camas', 1.3]],
-  [['detalle-ropero', 0.75], ['tarjeta-doble', 1.34], ['habitacion-cama-grande', 1.85]],
-  [['habitacion-una-cama', 1.3], ['detalle-cama', 1.3]],
-  [['detalle-cama-toallas', 1.3], ['habitacion-dos-camas-cuadros', 0.74], ['detalle-cuadro', 1.14], ['detalle-dos-camas', 1.3]],
-];
 
 /* ── PREGUNTAS FRECUENTES ───────────────────────────────────────────── */
 // [pregunta, respuesta, perfil]: perfil 'personal' o 'empresa'; sin perfil aparece en ambos.

@@ -2,6 +2,7 @@
 // Las tres sedes, cada una en su propio apartado: fachada, tarifario, habitaciones con sus fotos y videos.
 // Las fotos de una sede nunca aparecen en otra (cada visor recorre solo su sede).
 import BotonFoto from './BotonFoto.astro';
+import Foto from './Foto.astro';
 import Video from './Video.astro';
 import { sedes, soles, desde, mapaSede, promociones, cochera } from '../config/hotel.js';
 const pdf = "tarifarios-hoteles-sagitario.pdf"; // relativo: funciona en GitHub Pages y al abrir dist/index.html
@@ -25,6 +26,7 @@ const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
     <div class="sedes__pestanas" role="tablist" aria-label="Sedes" data-pestanas>
       {sedes.map((s, i) => (
         <button type="button" role="tab" id={`pestana-${s.id}`} aria-controls={`sede-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0} data-pestana={s.id}>
+          <span class="sedes__miniatura"><Foto nombre={s.fachada} alt="" sizes="120px" anchos={[160, 260]} /></span>
           <span class="sedes__calle">{s.nombre}</span>
           <span class="sedes__marca">{s.marca}{s.principal && <b>Principal</b>}</span>
           <span class="sedes__desde">Desde <strong>{soles(desde(s))}</strong> la noche</span>
@@ -94,7 +96,7 @@ const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
           <div class:list={["sede__mosaico", { "sede__mosaico--pocos": s.galeria.length + s.videos.length + (s.cochera ? 1 : 0) < 4 }]}>
             {s.videos.map((v) => <Video nombre={v} texto={textoVideo[v] ?? 'Recorrido'} class="mosaico__video" />)}
             {s.galeria.map((f) => <BotonFoto nombre={f} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 45vw, 20vw" />)}
-            {s.cochera && <figure class="mosaico__cochera"><BotonFoto nombre={s.cochera.foto} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 45vw, 20vw" /><figcaption><strong>{cochera.nombre}</strong>{s.cochera.lugar}</figcaption></figure>}
+            {s.cochera && <p class="mosaico__cochera"><strong>{cochera.nombre}</strong>{s.cochera.lugar}</p>}
           </div>
         </div>
       )}

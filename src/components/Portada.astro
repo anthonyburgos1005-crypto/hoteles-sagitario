@@ -1,21 +1,19 @@
 ---
 // Dos portadas, una por perfil. Ambas terminan en la barra que lleva las fechas al formulario.
-import { getImage } from 'astro:assets';
-import ancha from '../assets/portada/ancha.jpg';
-import alta from '../assets/portada/alta.jpg';
+// La portada de huéspedes muestra las fachadas de las tres sedes, una junto a otra.
 import Foto from './Foto.astro';
 import Muro from './Muro.astro';
-import { textoFotos } from '../config/hotel.js';
-const a = await getImage({ src: ancha, widths: [1100, 1600, 2200, 2880], width: 1600, quality: 80 });
-const v = await getImage({ src: alta, widths: [500, 800, 1100, 1330], width: 800, quality: 78 });
+import { sedes } from '../config/hotel.js';
 ---
 <div id="inicio">
   <section class="portada portada--personal" data-para="personal" aria-label="Inicio">
-    <div class="portada__foto" data-portada-foto>
-      <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcset={v.srcSet.attribute} sizes="100vw" width={alta.width} height={alta.height} />
-        <img src={a.src} srcset={a.srcSet.attribute} sizes="(max-aspect-ratio: 7/4) 200vh, 112vw" width={ancha.width} height={ancha.height} alt={textoFotos['habitacion-cama-grande']} fetchpriority="high" data-portada-img />
-      </picture>
+    <div class="portada__foto portada__fachadas" data-portada-foto>
+      {sedes.map((s) => (
+        <a class="portada__sede" href={`#sede-${s.id}`} data-ver-pestana={s.id}>
+          <Foto nombre={s.fachada} sizes="(max-width: 700px) 34vw, 34vw" prioridad data-portada-img />
+          <span><strong>{s.calle}</strong>{s.marca}</span>
+        </a>
+      ))}
     </div>
     <div class="portada__texto contenedor">
       <h1><span class="linea"><span>Tu descanso también </span></span><span class="linea"><span>forma parte del viaje</span></span></h1>
@@ -34,7 +32,7 @@ const v = await getImage({ src: alta, widths: [500, 800, 1100, 1330], width: 800
         <h1><span class="linea"><span>Tu equipo rinde más </span></span><span class="linea"><span>cuando descansa bien</span></span></h1>
         <p data-sube>Tres sedes en Moquegua para técnicos, supervisores y cuadrillas, con alimentación, lavandería y cochera. Promociones por estadías largas.</p>
       </div>
-      <div class="portada__marco" data-portada-foto><Foto nombre="fachada" sizes="(max-width: 899px) 100vw, 40vw" loading="eager" data-portada-img /></div>
+      <div class="portada__marco" data-portada-foto><Foto nombre="l-fachada" sizes="(max-width: 899px) 100vw, 40vw" loading="eager" data-portada-img /></div>
     </div>
     <form class="barra contenedor" data-barra="empresa" novalidate><div class="barra__caja" data-sube>
       <label>Ingreso<input type="date" name="ingreso" /></label><label>Salida<input type="date" name="salida" /></label>

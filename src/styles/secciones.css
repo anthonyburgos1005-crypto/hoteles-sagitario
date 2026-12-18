@@ -264,3 +264,34 @@ html:not(.js) .sede + .sede { margin-top: var(--aire); }
 .resumen__promo { margin-top: 18px; padding: 12px 14px; background: var(--caoba); font-weight: 520; }
 .sede__mosaico--pocos { grid-template-columns: repeat(auto-fill, minmax(min(46%, 260px), 340px)); grid-auto-rows: auto; }
 .sede__mosaico--pocos > * { height: auto; aspect-ratio: 9 / 16; grid-row: auto !important; }
+
+/* Portada: las tres fachadas, una por sede */
+.portada__fachadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--noche); }
+.portada__fachadas::after { pointer-events: none; }
+.portada__sede { position: relative; overflow: hidden; display: block; color: #fff; text-decoration: none; }
+.portada__sede img { position: absolute; inset: 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 40%; transition: scale 1.4s var(--fuera); }
+.portada__sede:hover img { scale: 1.04; }
+.portada__sede > span { position: absolute; z-index: 2; top: clamp(84px, 13vh, 120px); left: clamp(14px, 2vw, 32px); right: 12px; display: grid; gap: 2px; font-size: var(--t-chico); color: var(--claro-2); text-shadow: 0 1px 12px #11161d; }
+.portada__sede strong { font-size: clamp(.95rem, 1.35vw, 1.3rem); font-weight: 560; color: #fff; letter-spacing: -.01em; }
+.portada__sede:focus-visible { outline-offset: -4px; }
+@media (max-width: 700px) { .portada__sede > span { top: 72px; left: 10px; right: 6px; font-size: .78rem; } .portada__sede strong { font-size: .86rem; line-height: 1.2; } }
+@media (prefers-reduced-motion: reduce) { .portada__sede img { transition: none; } }
+
+/* Pestañas con la fachada de cada sede */
+.sedes__pestanas button { grid-template-columns: 74px 1fr; column-gap: 18px; align-content: center; padding: 14px 20px 14px 14px; }
+.sedes__pestanas button > span:not(.sedes__miniatura) { grid-column: 2; }
+.sedes__miniatura { grid-row: 1 / span 3; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--pizarra); }
+.sedes__miniatura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Cuartos con muchas fotos: se acomodan en filas de cuatro */
+.cuarto__mas { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 599px) { .cuarto__mas { grid-template-columns: repeat(3, 1fr); } }
+
+/* Cochera sin foto: un recuadro con el dato */
+p.mosaico__cochera { display: grid; align-content: end; gap: 4px; padding: 18px; background: var(--noche); color: var(--claro-2); font-size: .95rem; line-height: 1.4; }
+p.mosaico__cochera strong { color: var(--luz); font-size: 1.15rem; font-weight: 560; }
+/* Mosaico de la sede: una fila de recuadros altos del mismo tamaño */
+.sede__mosaico { grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); grid-auto-rows: auto; }
+.sede__mosaico > * { height: auto; aspect-ratio: 3 / 4; }
+.sede__mosaico .mosaico__video { grid-row: auto; }
+@media (max-width: 700px) { .portada__sede > span { font-size: 0; gap: 0; } .portada__sede > span strong { font-size: .86rem; } }

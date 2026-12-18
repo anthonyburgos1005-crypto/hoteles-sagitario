@@ -8,5 +8,5 @@ import { preguntas, wa, mensajes } from '../config/hotel.js';
     <div class="preguntas__lista">{preguntas.map(([p, r, para], i) => <details data-entra data-para={para} name="preguntas" open={i === 0}><summary>{p}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg></summary><p>{r}</p></details>)}</div>
     <p data-entra><a class="enlace" href={wa(mensajes.general)} target="_blank" rel="noopener" data-wa-empresa={wa(mensajes.empresa)} data-evento="whatsapp_preguntas">Tengo otra pregunta</a></p>
   </div>
-  <div class="preguntas__foto" data-cortina><Foto nombre="habitacion-una-cama" sizes="(max-width: 800px) 92vw, 42vw" data-parallax="" /></div>
+  <div class="preguntas__foto" data-cortina><Foto nombre="m-king-2" sizes="(max-width: 800px) 92vw, 42vw" data-parallax="" /></div>
 </section>

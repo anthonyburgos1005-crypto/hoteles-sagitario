@@ -16,7 +16,7 @@ function portada() {
       .from('.cabecera > *', { opacity: 0, duration: 1, stagger: 0.06, ease: 'power2.out', clearProps: 'opacity' }, 0.4);
   });
   addEventListener('portada:entra', () => linea?.play());
-  document.querySelectorAll('[data-portada-foto]').forEach((f) => gsap.to(f.querySelector('img'), { yPercent: -9, ease: 'none', scrollTrigger: { trigger: f.closest('.portada'), start: 'top top', end: 'bottom top', scrub: true } }));
+  document.querySelectorAll('[data-portada-foto]').forEach((f) => gsap.to(f.querySelectorAll('img'), { yPercent: -9, ease: 'none', scrollTrigger: { trigger: f.closest('.portada'), start: 'top top', end: 'bottom top', scrub: true } }));
 }
 
 // Títulos: cada línea sube completa detrás de su base.

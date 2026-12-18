@@ -27,6 +27,7 @@ export const fotos = {
   'm-toalla': { de: 'm-toalla.jpg', sat: 1.04 },
   'm-flores': { de: 'm-flores.jpg', pared: [.05, .6, .2, .2], blanco: 216 },
   // ── Calle Libertad 676 ──
+  'l-recepcion': { de: 'l-recepcion.jpg', recorte: [0, 300, 1200, 960], sat: 1.02, luz: 1.04 },
   'l-fachada': { de: 'l-fachada.jpg', recorte: [0, 0, 1200, 1600], sat: 1.06, luz: 1.03 },
   'l-matrimonial': { de: 'l-matrimonial.jpg', pared: [.82, .02, .15, .15], blanco: 206 },
   'l-matrimonial-2': { de: 'l-matrimonial-2.jpg', pared: [.02, .02, .12, .18], blanco: 206 },
