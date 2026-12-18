@@ -13,7 +13,7 @@ export const fotos = {
   'm-fachada-alta': { de: 'm-fachada-alta.jpg', recorte: [0, 0, 1200, 1470], sat: 1.08, luz: 1.04 },
   'm-individual': { de: 'm-individual.jpg', pared: [.02, .25, .1, .2], blanco: 214 },
   'm-individual-2': { de: 'm-individual-2.jpg', pared: [.0, .0, .12, .12], blanco: 210 },
-  'm-doble': { de: 'm-doble.jpg', pared: [.45, .02, .3, .1], blanco: 212 },
+  'm-doble': { de: 'm-doble.jpg', recorte: [0, 240, 1200, 750], luz: 1.32, sat: 1.0 },
   'm-doble-2': { de: 'm-doble-2.jpg', pared: [.2, .02, .3, .12], blanco: 212 },
   'm-king': { de: 'm-king.jpg', pared: [.3, .05, .4, .15], blanco: 220 },
   'm-king-2': { de: 'm-king-2.jpg', pared: [.3, .02, .3, .12], blanco: 220 },
@@ -34,7 +34,7 @@ export const fotos = {
   'l-simple': { de: 'l-simple.jpg', pared: [.65, .12, .15, .15], blanco: 212 },
   // ── Calle Mariano Lino Urquieta 336 ──
   'u-fachada': { de: 'u-fachada.jpg', sat: 1.06, luz: 1.03 },
-  'u-simple': { de: 'u-simple.jpg', recorte: [0, 60, 1200, 1540], pared: [.05, .05, .18, .2], blanco: 212 },
+  'u-simple': { de: 'u-simple.jpg', recorte: [0, 300, 1200, 660], pared: [.05, .05, .18, .2], blanco: 212 },
   'u-doble': { de: 'u-doble.jpg', pared: [.65, .12, .2, .15], blanco: 212 },
   'u-doble-2': { de: 'u-doble-2.jpg', pared: [.05, .08, .2, .2], blanco: 210 },
   'u-matrimonial': { de: 'u-matrimonial.jpg', pared: [.6, .03, .3, .15], blanco: 212 },

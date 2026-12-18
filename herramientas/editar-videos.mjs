@@ -9,16 +9,13 @@ import { spawn } from 'node:child_process'; import fs from 'node:fs'; import pat
 export const cortes = [
   ['l-recorrido', 'WhatsApp Video 2026-12-18 at 10.23.52 AM.mp4', 2.8, 9.1],
   ['l-matrimonial', 'WhatsApp Video 2026-12-18 at 10.16.34 AM.mp4', 0, 6],
-  ['l-simple', 'WhatsApp Video 2026-12-18 at 10.17.04 AM.mp4', 1.5, 7.5],
   ['l-matrimonial-2', 'WhatsApp Video 2026-12-18 at 10.18.39 AM.mp4', 1.3, 5.6],
   ['l-queen', 'WhatsApp Video 2026-12-18 at 10.19.18 AM.mp4', 2.4, 7.7, 7.1],
-  ['u-matrimonial', 'WhatsApp Video 2026-12-18 at 10.45.51 AM.mp4', 0.2, 3.9],
-  ['u-simple', 'WhatsApp Video 2026-12-18 at 10.46.01 AM.mp4', 0.2, 3.9],
-  ['u-familiar', 'WhatsApp Video 2026-12-18 at 10.46.59 AM.mp4', 1.8, 5.2],
-  ['m-bano', 'WhatsApp Video 2026-12-18 at 9.29.59 AM.mp4', 0, 5.5, 3.6],
+  ['u-matrimonial', 'WhatsApp Video 2026-12-18 at 10.45.51 AM.mp4', 2.0, 4.4],
+  ['u-simple', 'WhatsApp Video 2026-12-18 at 10.46.01 AM.mp4', 1.4, 3.2],
   ['m-king', 'WhatsApp Video 2026-12-18 at 9.48.25 AM.mp4', 6, 12.3],
   ['m-individual', 'WhatsApp Video 2026-12-18 at 9.31.18 AM.mp4', 5, 10.5],
-  ['m-doble', 'WhatsApp Video 2026-12-18 at 9.34.33 AM.mp4', 1, 7],
+  ['m-doble', 'WhatsApp Video 2026-12-18 at 9.34.33 AM.mp4', 3.0, 5.6],
 ];
 
 const [dirs, ...solo] = process.argv.slice(2);
