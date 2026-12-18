@@ -15,6 +15,7 @@ import Ubicacion from '../components/Ubicacion.astro';
 import Preguntas from '../components/Preguntas.astro';
 import Reservar from '../components/Reservar.astro';
 import Pie from '../components/Pie.astro';
+import Visor from '../components/Visor.astro';
 import { hotel } from '../config/hotel.js';
 ---
 <Base titulo="Hoteles Sagitario | Tres sedes en Moquegua, habitaciones desde S/ 60" descripcion="Hoteles Sagitario: tres sedes en Moquegua. Sede principal en Calle Moquegua 369, a una cuadra de la Plaza de Armas; Calle Libertad 676 y Calle Mariano Lino Urquieta 336. Habitaciones desde S/ 60 la noche.">
@@ -25,6 +26,7 @@ import { hotel } from '../config/hotel.js';
     <Portada /><Nosotros /><Empresas /><Sedes /><Servicios /><Motivos /><Estadias /><Testimonios /><Ubicacion /><Preguntas /><Reservar /><Propuesta />
   </main>
   <Pie />
+  <Visor />
   <script is:inline type="application/json" id="datos-hotel" set:html={JSON.stringify({ whatsapp: hotel.whatsapp, endpoint: hotel.integraciones.reservasEndpoint })} />
   <script>import '../scripts/principal.js';</script>
 </Base>

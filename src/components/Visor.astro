@@ -1,0 +1,9 @@
+---
+// Visor de fotos: se abre al tocar cualquier foto ampliable (BotonFoto) y recorre las de su mismo grupo.
+---
+<dialog class="visor" data-visor-dialogo aria-label="Fotografía ampliada">
+  <figure><img alt="" data-visor-img /><figcaption><span data-visor-titulo></span><span data-visor-cuenta></span></figcaption></figure>
+  <button type="button" class="visor__b visor__b--cerrar" data-visor-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+  <button type="button" class="visor__b visor__b--ant" data-visor-ant aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button>
+  <button type="button" class="visor__b visor__b--sig" data-visor-sig aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg></button>
+</dialog>
