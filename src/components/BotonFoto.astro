@@ -1,13 +1,16 @@
 ---
 // Fotografía que se amplía en el visor. "grupo" reúne las que se recorren juntas.
+// La foto se ve siempre completa: el marco se llena con la misma foto difuminada de fondo.
 import Foto from './Foto.astro';
 import { getImage } from 'astro:assets';
 import { textoFotos } from '../config/hotel.js';
 const fotos = import.meta.glob('../assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
-const { nombre, grupo, sizes, class: clase, parallax = false, style } = Astro.props;
+const { nombre, grupo, sizes, class: clase, parallax = false, style, cortina = true } = Astro.props;
 const img = Object.entries(fotos).find(([k]) => k.split('/').pop().replace(/\.\w+$/, '') === nombre)[1].default;
 const grande = await getImage({ src: img, width: img.width, quality: 84 });
+const fondo = await getImage({ src: img, width: 160, quality: 60, format: 'webp' });
 ---
-<a class:list={['foto', clase]} style={style} href={grande.src} data-visor={grupo} data-titulo={textoFotos[nombre]} data-ancho={img.width} data-alto={img.height} aria-label={`Ampliar: ${textoFotos[nombre]}`} data-cortina>
-  <Foto nombre={nombre} sizes={sizes} alt="" data-parallax={parallax ? '' : undefined} />
+<a class:list={['foto', 'foto--completa', clase]} style={style} href={grande.src} data-visor={grupo} data-titulo={textoFotos[nombre]} data-ancho={img.width} data-alto={img.height} aria-label={`Ampliar: ${textoFotos[nombre]}`} data-cortina={cortina ? '' : undefined}>
+  <img class="foto__fondo" src={fondo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" data-parallax={parallax ? '' : undefined} />
+  <Foto nombre={nombre} sizes={sizes} alt="" class="foto__img" />
 </a>

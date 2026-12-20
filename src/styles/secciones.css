@@ -295,3 +295,61 @@ p.mosaico__cochera strong { color: var(--luz); font-size: 1.15rem; font-weight: 
 .sede__mosaico > * { height: auto; aspect-ratio: 3 / 4; }
 .sede__mosaico .mosaico__video { grid-row: auto; }
 @media (max-width: 700px) { .portada__sede > span { font-size: 0; gap: 0; } .portada__sede > span strong { font-size: .86rem; } }
+
+/* ── Fotos completas: nunca se recortan; el marco se llena con la misma foto difuminada ── */
+.foto--completa { --m: clamp(10px, 2.2vw, 28px); background: var(--noche); }
+.foto--completa .foto__fondo { position: absolute; inset: -8%; width: 116%; height: 116%; margin: 0; object-fit: cover; filter: blur(26px) saturate(1.25) brightness(.78); }
+.foto--completa img.foto__fondo[data-parallax] { inset: -12% -8%; height: 124%; }
+.foto--completa .foto__img { position: absolute; inset: var(--m); object-position: 50% 50%; width: calc(100% - 2 * var(--m)); height: calc(100% - 2 * var(--m)); margin: 0; object-fit: contain; filter: drop-shadow(0 20px 30px rgb(8 10 14 / .42)); }
+@media (hover: hover) { .foto--completa:hover .foto__fondo { scale: 1; } .foto--completa:hover .foto__img { scale: 1.02; } }
+.resumen__fotos .foto__fondo { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(24px) saturate(1.2) brightness(.75); }
+.resumen__fotos img.foto__img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; filter: drop-shadow(0 16px 26px rgb(8 10 14 / .4)); }
+
+/* ── Escenas de habitación: a todo el ancho, la foto completa sobre su propio fondo ── */
+.cuartos { display: grid; margin-top: clamp(72px, 9vw, 140px); }
+.escena { --alto: min(64svh, 118vw, 560px); position: relative; isolation: isolate; overflow: hidden; background: var(--noche); color: var(--papel); padding-block: clamp(40px, 5vw, 88px); }
+.escena__fondo { position: absolute; inset: -48px; z-index: -2; }
+.escena__fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(38px) saturate(1.3) brightness(.55); opacity: 0; transition: opacity 1.1s var(--fuera); }
+.escena__fondo img.activo { opacity: 1; }
+.escena::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(13 18 24 / .05), rgb(13 18 24 / .5)); pointer-events: none; }
+.escena--inversa::before { background: linear-gradient(270deg, rgb(13 18 24 / .05), rgb(13 18 24 / .5)); }
+.escena__grilla { display: grid; gap: clamp(24px, 3vw, 44px); align-items: center; }
+.escena__escenario { position: relative; height: var(--alto); }
+.escena__medio { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .55s var(--fuera), visibility 0s linear .55s; }
+.escena__medio.activo { opacity: 1; visibility: visible; transition: opacity .55s var(--fuera); }
+.escena__medio .foto { position: absolute; inset: 0; background: none; }
+.escena__medio .foto__fondo { display: none; }
+.escena__medio .foto--completa { --m: 0px; }
+.escena__medio .foto__img { filter: drop-shadow(0 30px 44px rgb(4 6 9 / .55)); transition: scale 1.8s var(--fuera); }
+.escena__medio .clip { position: absolute; inset: 0; margin-inline: auto; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; background: var(--pizarra); box-shadow: 0 30px 50px -18px rgb(4 6 9 / .7); }
+.escena__flecha { position: absolute; top: calc(50% - 26px); z-index: 2; width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 0; background: rgb(21 28 37 / .74); color: #fff; cursor: pointer; transition: background .2s, transform .15s; }
+.escena__flecha:hover { background: var(--caoba); }
+.escena__flecha:active { transform: scale(.93); }
+.escena__flecha svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.escena__flecha--ant { left: 0; }
+.escena__flecha--sig { right: 0; }
+.escena__cuenta { position: absolute; right: 0; bottom: 0; z-index: 2; margin: 0; padding: 6px 12px; background: rgb(21 28 37 / .74); font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--claro-2); }
+.escena__datos { color: var(--papel); }
+.escena__sede { margin: 0; color: var(--bronce); font-size: var(--t-chico); font-weight: 560; }
+.escena .cuarto__precio { color: var(--claro-2); }
+.escena .cuarto__precio strong { color: var(--luz); }
+.escena .cuarto__desc { color: var(--claro-2); }
+.escena__miniaturas { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.escena__mini { position: relative; height: 74px; padding: 0; border: 0; border-radius: 0; background: var(--pizarra); cursor: pointer; opacity: .5; transition: opacity .25s, transform .2s; }
+.escena__mini img { display: block; height: 100%; width: auto; }
+.escena__mini:hover { opacity: .9; transform: translateY(-2px); }
+.escena__mini[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--bronce); }
+.escena__mini--video::after { content: ''; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-left: 15px solid #fff; border-block: 9px solid transparent; filter: drop-shadow(0 1px 4px rgb(0 0 0 / .6)); }
+.escena :focus-visible { outline-color: var(--bronce); }
+@media (min-width: 900px) {
+  .escena { --alto: min(78svh, 720px); }
+  .escena__grilla { grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); }
+  .escena--inversa .escena__grilla { grid-template-columns: minmax(300px, 4fr) minmax(0, 7fr); }
+  .escena--inversa .escena__escenario { order: 2; }
+}
+@media (max-width: 899px) { .escena__flecha { top: auto; bottom: 0; } .escena__flecha--sig { right: auto; left: 56px; } }
+@media (prefers-reduced-motion: reduce) { .escena__fondo img, .escena__medio { transition: none; } }
+.sede__mosaico .foto--completa, .cuarto__mas .foto--completa { --m: 8px; }
+@media (min-width: 900px) { .sede__mosaico:not(.sede__mosaico--pocos) { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.sede__mosaico .mosaico__video { aspect-ratio: 9 / 16; }
+.sede__mosaico--pocos > .foto { grid-column: span 2; aspect-ratio: 16 / 10; align-self: center; }

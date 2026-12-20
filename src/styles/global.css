@@ -116,12 +116,11 @@ section:focus, div:focus { outline: none; }
 .nosotros__alta { aspect-ratio: 4 / 5; }
 .nosotros__letrero { aspect-ratio: 3 / 2; }
 .nosotros__letrero img { object-position: 50% 100%; }
-.nosotros__alta img { object-position: 50% 78%; }
 .nosotros__puntos { display: grid; gap: 30px clamp(32px, 5vw, 90px); }
 .nosotros__puntos p { margin-top: 8px; max-width: 32em; color: #37424d; }
 @media (min-width: 900px) {
   .nosotros { grid-template-columns: 5fr 6fr; grid-template-rows: 1fr auto auto; }
-  .nosotros__alta { grid-row: 1 / 3; aspect-ratio: auto; min-height: min(53vw, 920px); }
+  .nosotros__alta { grid-row: 1 / 3; aspect-ratio: 3 / 4; align-self: start; position: sticky; top: 96px; }
   .nosotros__texto { padding-top: clamp(0px, 3vw, 60px); }
   .nosotros__letrero { align-self: end; }
   .nosotros__puntos { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); padding-top: clamp(0px, 1vw, 20px); }

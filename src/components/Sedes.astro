@@ -4,6 +4,7 @@
 import BotonFoto from './BotonFoto.astro';
 import Foto from './Foto.astro';
 import Video from './Video.astro';
+import { getImage } from 'astro:assets';
 import { sedes, soles, desde, mapaSede, promociones, cochera } from '../config/hotel.js';
 const pdf = "tarifarios-hoteles-sagitario.pdf"; // relativo: funciona en GitHub Pages y al abrir dist/index.html
 const textoVideo = {
@@ -11,6 +12,15 @@ const textoVideo = {
   'l-matrimonial-2': 'Otra habitación Matrimonial',
 };
 const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
+// Fondos difuminados y miniaturas de cada escena de habitación (fotos o portada del video)
+const archivosFoto = import.meta.glob('../assets/fotos/*.jpg', { eager: true });
+const archivosPortada = import.meta.glob('../assets/videos/*.jpg', { eager: true });
+const origen = (m) => Object.entries(m.tipo === 'foto' ? archivosFoto : archivosPortada).find(([k]) => k.endsWith(`/${m.n}.jpg`))[1].default;
+const cache = new Map();
+const imagen = async (m, ancho) => { const k = m.tipo + m.n + ancho; if (!cache.has(k)) cache.set(k, (await getImage({ src: origen(m), width: ancho, quality: 62, format: 'webp' })).src); return cache.get(k); };
+const usados = sedes.flatMap((s) => s.habitaciones.flatMap((h) => [...h.fotos.map((n) => ({ tipo: 'foto', n })), ...(h.video ? [{ tipo: 'video', n: h.video }] : [])]));
+for (const m of usados) { await imagen(m, 160); await imagen(m, 240); }
+const fondoDe = (m) => cache.get(m.tipo + m.n + 160), miniDe = (m) => cache.get(m.tipo + m.n + 240);
 ---
 <section class="sedes seccion" id="habitaciones">
   <div class="contenedor sedes__cabeza">
@@ -64,29 +74,49 @@ const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
         </div>
       </div>
 
-      <div class="contenedor cuartos">
-        {s.habitaciones.filter((h) => h.fotos.length || h.video).map((h, j) => (
-          <article class:list={['cuarto', { 'cuarto--inversa': j % 2 }]} id={`hab-${s.id}-${h.id}`}>
-            <div class="cuarto__medios">
-              {h.fotos[0]
-                ? <BotonFoto nombre={h.fotos[0]} grupo={`${s.id}-${h.id}`} class="cuarto__principal" sizes="(max-width: 899px) 92vw, 54vw" />
-                : <Video nombre={h.video} texto={`Recorrido por la habitación ${h.nombre}`} class="cuarto__principal" />}
-              {(h.fotos.length > 1 || (h.fotos[0] && h.video)) && (
-                <div class="cuarto__mas">
-                  {h.fotos[0] && h.video && <Video nombre={h.video} texto="Recorrido" />}
-                  {h.fotos.slice(1).map((f) => <BotonFoto nombre={f} grupo={`${s.id}-${h.id}`} sizes="(max-width: 899px) 30vw, 14vw" />)}
-                </div>
-              )}
+      <div class="cuartos">
+        {s.habitaciones.filter((h) => h.fotos.length || h.video).map((h, j) => {
+          const medios = [...h.fotos.map((n) => ({ tipo: 'foto', n })), ...(h.video ? [{ tipo: 'video', n: h.video }] : [])];
+          return (
+          <article class:list={['escena', { 'escena--inversa': j % 2 }]} id={`hab-${s.id}-${h.id}`} data-escena>
+            <div class="escena__fondo" aria-hidden="true">
+              {medios.map((m, k) => <img src={fondoDe(m)} alt="" loading="lazy" decoding="async" class:list={{ activo: k === 0 }} />)}
             </div>
-            <div class="cuarto__datos">
-              <h4>Habitación {h.nombre}</h4>
-              <p class="cuarto__precio"><strong>{soles(h.precio)}</strong> por noche</p>
-              {detalle(h) && <p class="cuarto__cama">{detalle(h)}</p>}
-              {h.descripcion && <p class="cuarto__desc">{h.descripcion}</p>}
-              <a class="btn btn--chico" href="#reservar" data-elegir={`${s.id}|${h.id}`} data-elegir-texto={`Habitación ${h.nombre} en ${s.nombre}`} data-evento="cta_habitacion"><span data-para="personal">Cotizar esta habitación</span><span data-para="empresa">Pedirla para mi equipo</span></a>
+            <div class="contenedor escena__grilla">
+              <div class="escena__escenario" role="group" aria-roledescription="galería" aria-label={`Fotos de la habitación ${h.nombre}`} data-escenario>
+                {medios.map((m, k) => (
+                  <div class:list={['escena__medio', { activo: k === 0 }]} data-medio={k} inert={k > 0}>
+                    {m.tipo === 'foto'
+                      ? <BotonFoto nombre={m.n} grupo={`${s.id}-${h.id}`} sizes="(max-width: 899px) 92vw, 60vw" cortina={false} />
+                      : <Video nombre={m.n} texto={`Recorrido por la habitación ${h.nombre}`} />}
+                  </div>
+                ))}
+                {medios.length > 1 && <>
+                  <button type="button" class="escena__flecha escena__flecha--ant" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                  <button type="button" class="escena__flecha escena__flecha--sig" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+                  <p class="escena__cuenta" aria-live="polite"><span data-cuenta>1</span> de {medios.length}</p>
+                </>}
+              </div>
+              <div class="cuarto__datos escena__datos">
+                <p class="escena__sede">{s.nombre}</p>
+                <h4>Habitación {h.nombre}</h4>
+                <p class="cuarto__precio"><strong>{soles(h.precio)}</strong> por noche</p>
+                {detalle(h) && <p class="cuarto__cama">{detalle(h)}</p>}
+                {h.descripcion && <p class="cuarto__desc">{h.descripcion}</p>}
+                {medios.length > 1 && (
+                  <div class="escena__miniaturas">
+                    {medios.map((m, k) => (
+                      <button type="button" class:list={['escena__mini', { 'escena__mini--video': m.tipo === 'video' }]} data-ir={k} aria-label={m.tipo === 'video' ? 'Ver el video' : `Ver la foto ${k + 1}`} aria-pressed={k === 0 ? 'true' : 'false'}>
+                        <img src={miniDe(m)} alt="" loading="lazy" decoding="async" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <a class="btn btn--chico" href="#reservar" data-elegir={`${s.id}|${h.id}`} data-elegir-texto={`Habitación ${h.nombre} en ${s.nombre}`} data-evento="cta_habitacion"><span data-para="personal">Cotizar esta habitación</span><span data-para="empresa">Pedirla para mi equipo</span></a>
+              </div>
             </div>
           </article>
-        ))}
+        ); })}
       </div>
 
       {(s.galeria.length > 0 || s.videos.length > 0 || s.cochera) && (

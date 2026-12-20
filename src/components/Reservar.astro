@@ -46,7 +46,7 @@ const si = ['No', 'Sí', 'Quiero más información'];
         <p class="formulario__nota">Tus datos solo se usan para escribir el mensaje. Esta página no los guarda.</p>
       </form>
       <aside class="resumen" aria-label="Resumen de tu solicitud" data-resumen data-precios={JSON.stringify(precios)} data-sedes={JSON.stringify(nombresSede)}>
-        <div class="resumen__fotos">{sedes.map((s, i) => <div class:list={{ activa: i === 0 }} data-foto-sede={s.id}><Foto nombre={s.fachada} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}{habitaciones.filter((h) => h.fotos[0]).map((h) => <div data-foto-tipo={h.valor}><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" /></div>)}</div>
+        <div class="resumen__fotos">{sedes.map((s, i) => <div class:list={{ activa: i === 0 }} data-foto-sede={s.id}><Foto nombre={s.fachada} sizes="60px" alt="" aria-hidden="true" class="foto__fondo" /><Foto nombre={s.fachada} sizes="(max-width: 899px) 92vw, 40vw" class="foto__img" /></div>)}{habitaciones.filter((h) => h.fotos[0]).map((h) => <div data-foto-tipo={h.valor}><Foto nombre={h.fotos[0]} sizes="60px" alt="" aria-hidden="true" class="foto__fondo" /><Foto nombre={h.fotos[0]} sizes="(max-width: 899px) 92vw, 40vw" class="foto__img" /></div>)}</div>
         <p class="resumen__noches"><strong data-r="noches"></strong><span data-r="noches-texto">Elige tus fechas</span></p>
         <dl>
           <div><dt>Ingreso</dt><dd data-r="ingreso">Por elegir</dd></div><div><dt>Salida</dt><dd data-r="salida">Por elegir</dd></div>
