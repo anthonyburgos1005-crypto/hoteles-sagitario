@@ -80,5 +80,5 @@ const r = await c('Page.printToPDF', { printBackground: true, preferCSSPageSize:
 fs.mkdirSync('public', { recursive: true });
 fs.writeFileSync('public/tarifarios-hoteles-sagitario.pdf', Buffer.from(r.data, 'base64'));
 if (process.argv.includes('--vista')) for (let k = 0; k < sedes.length; k++) { await c('Emulation.setDeviceMetricsOverride', { width: 794, height: 1123, deviceScaleFactor: 1, mobile: false }); await c('Runtime.evaluate', { expression: `scrollTo(0, ${k * 1123})` }); await esperar(300); const s = await c('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); fs.writeFileSync(`.git/pdf-${k}.jpg`, Buffer.from(s.data, 'base64')); }
-await c('Browser.close'); await esperar(500); try { ch.kill(); } catch {} fs.rmSync(tmp, { recursive: true, force: true });
+await c('Browser.close'); await esperar(500); try { ch.kill(); } catch {} try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {}
 console.log('PDF listo:', (fs.statSync('public/tarifarios-hoteles-sagitario.pdf').size / 1e6).toFixed(2), 'MB');

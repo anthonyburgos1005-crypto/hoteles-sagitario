@@ -76,7 +76,7 @@ export const sedes = [
     habitaciones: [
       { id: 'individual', nombre: 'Individual', precio: 100, cama: 'Una cama', capacidad: '1 persona', descripcion: 'Para quien viaja solo: cama con cabecera de madera, cortinas amplias y baño propio.', fotos: [] },
       { id: 'matrimonial', nombre: 'Matrimonial', precio: 120, cama: 'Una cama de 2 plazas', capacidad: '2 personas', descripcion: 'Cama de 2 plazas con cabecera de madera, luces de lectura y velador. Tranquila para una pareja.', fotos: [] },
-      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'm-sofa', 'm-roja'], video: 'm-king' },
+      { id: 'king', nombre: 'King', precio: 150, cama: 'Una cama de 3 plazas', capacidad: '2 personas', descripcion: 'La más amplia: cama King, sillón, escritorio, frigobar y ventanales con balcón.', fotos: ['m-king', 'm-king-2', 'm-sofa', 'm-roja'] },
       { id: 'doble', nombre: 'Doble', precio: 180, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas con su velador, para viajar con un amigo, un familiar o un compañero de trabajo.', fotos: ['m-doble'], video: 'm-doble' },
       { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 180, cama: 'Dos camas de 2 plazas', capacidad: null, descripcion: 'Dos camas de 2 plazas para familias o grupos pequeños.', fotos: [] },
     ],
@@ -117,7 +117,7 @@ export const sedes = [
     videos: [],
     notas: [adelantado],
     habitaciones: [
-      { id: 'simple', nombre: 'Simple', precio: 60, cama: null, capacidad: '1 persona', descripcion: 'Cama con cabecera tapizada, escritorio y ropero, para quien viaja solo.', fotos: ['u-simple'], video: 'u-simple' },
+      { id: 'simple', nombre: 'Simple', precio: 60, cama: null, capacidad: '1 persona', descripcion: 'Cama con cabecera tapizada, escritorio y ropero, para quien viaja solo.', fotos: ['u-simple'] },
       { id: 'matrimonial', nombre: 'Matrimonial', precio: 80, cama: null, capacidad: '2 personas', descripcion: 'Cama amplia con cabecera tapizada, televisor, escritorio y ventana con cortinas.', fotos: [], video: 'u-matrimonial' },
       { id: 'doble', nombre: 'Doble', precio: 100, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas con su velador en medio, para viajar acompañado.', fotos: ['u-doble'] },
       { id: 'doble-familiar', nombre: 'Doble Familiar', precio: 120, cama: 'Dos camas', capacidad: null, descripcion: 'Dos camas, una de ellas amplia, para familias o grupos pequeños.', fotos: ['u-familiar'] },

@@ -116,6 +116,7 @@ section:focus, div:focus { outline: none; }
 .nosotros__alta { aspect-ratio: 4 / 5; }
 .nosotros__letrero { aspect-ratio: 3 / 2; }
 .nosotros__letrero img { object-position: 50% 100%; }
+.nosotros__alta img { object-position: 50% 78%; }
 .nosotros__puntos { display: grid; gap: 30px clamp(32px, 5vw, 90px); }
 .nosotros__puntos p { margin-top: 8px; max-width: 32em; color: #37424d; }
 @media (min-width: 900px) {
