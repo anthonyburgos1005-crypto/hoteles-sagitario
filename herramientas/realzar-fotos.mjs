@@ -2,6 +2,9 @@
 // Recorta, quita papeles pegados, neutraliza el color con una zona de pared blanca, abre la luz con un
 // hombro suave (sin quemar blancos), da color y nitidez, y amplía 1,5×.
 // Uso:  node herramientas/realzar-fotos.mjs [nombre ...]      Fuentes: /fuentes      Salida: src/assets/fotos
+// Las fotos que vienen de las versiones profesionales (Sagitario_Fotos_Premium.zip y _02.zip) ya no pasan por aquí: m-king, m-king-suite,
+// m-king-florero, m-individual, m-matrimonial*, m-doble, m-familiar*, m-roja*, m-balcon-toalla, u-fachada, u-doble,
+// u-familiar*, l-matrimonial. Para no pisarlas, este script se corre solo con los nombres que se quieran rehacer.
 import sharp from 'sharp';
 import { revelar, estilos } from './revelado.mjs';
 
