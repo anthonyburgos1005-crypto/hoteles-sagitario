@@ -12,9 +12,9 @@ export const hotel = {
   ciudad: 'Moquegua',
 
   // ── Contacto ──────────────────────────────────────────────────────
-  telefono: '971 111 998',
-  telefonoInternacional: '+51971111998',
-  whatsapp: '51971111998', // código de país + número, sin espacios ni signos
+  telefono: '999 102 476',
+  telefonoInternacional: '+51999102476',
+  whatsapp: '51999102476', // código de país + número, sin espacios ni signos
   correo: null, // ← COMPLETAR: 'reservas@tudominio.com'
 
   // ── Dirección ─────────────────────────────────────────────────────
