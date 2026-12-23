@@ -9,16 +9,20 @@ import { sedes, soles, desde, mapaSede, promociones, cochera } from '../config/h
 const pdf = "tarifarios-hoteles-sagitario.pdf"; // relativo: funciona en GitHub Pages y al abrir dist/index.html
 const textoVideo = {
   'l-recorrido': 'Vista a los cerros desde la sede',
-  'l-matrimonial-2': 'Otra habitación Matrimonial',
+  'l-ascensor': 'Ascensor',
+  'l-pasillo': 'Pasillo de las habitaciones',
+  'l-comun': 'Espacio común del piso',
 };
+const mediosDe = (h) => [...h.fotos.map((n) => ({ tipo: 'foto', n })), ...(h.videos ?? []).map((n) => ({ tipo: 'video', n }))];
 const detalle = (h) => [h.cama, h.capacidad].filter(Boolean).join(', ');
 // Fondos difuminados y miniaturas de cada escena de habitación (fotos o portada del video)
 const archivosFoto = import.meta.glob('../assets/fotos/*.jpg', { eager: true });
 const archivosPortada = import.meta.glob('../assets/videos/*.jpg', { eager: true });
 const origen = (m) => Object.entries(m.tipo === 'foto' ? archivosFoto : archivosPortada).find(([k]) => k.endsWith(`/${m.n}.jpg`))[1].default;
+const proporcion = (n) => { const i = origen({ tipo: 'foto', n }); return (i.width / i.height).toFixed(4); };
 const cache = new Map();
 const imagen = async (m, ancho) => { const k = m.tipo + m.n + ancho; if (!cache.has(k)) cache.set(k, (await getImage({ src: origen(m), width: ancho, quality: 62, format: 'webp' })).src); return cache.get(k); };
-const usados = sedes.flatMap((s) => s.habitaciones.flatMap((h) => [...h.fotos.map((n) => ({ tipo: 'foto', n })), ...(h.video ? [{ tipo: 'video', n: h.video }] : [])]));
+const usados = sedes.flatMap((s) => s.habitaciones.flatMap(mediosDe));
 for (const m of usados) { await imagen(m, 160); await imagen(m, 240); }
 const fondoDe = (m) => cache.get(m.tipo + m.n + 160), miniDe = (m) => cache.get(m.tipo + m.n + 240);
 ---
@@ -75,8 +79,8 @@ const fondoDe = (m) => cache.get(m.tipo + m.n + 160), miniDe = (m) => cache.get(
       </div>
 
       <div class="cuartos">
-        {s.habitaciones.filter((h) => h.fotos.length || h.video).map((h, j) => {
-          const medios = [...h.fotos.map((n) => ({ tipo: 'foto', n })), ...(h.video ? [{ tipo: 'video', n: h.video }] : [])];
+        {s.habitaciones.filter((h) => mediosDe(h).length).map((h, j) => {
+          const medios = mediosDe(h);
           return (
           <article class:list={['escena', { 'escena--inversa': j % 2 }]} id={`hab-${s.id}-${h.id}`} data-escena>
             <div class="escena__fondo" aria-hidden="true">
@@ -122,10 +126,10 @@ const fondoDe = (m) => cache.get(m.tipo + m.n + 160), miniDe = (m) => cache.get(
       {(s.galeria.length > 0 || s.videos.length > 0 || s.cochera) && (
         <div class="contenedor sede__mas">
           <h4>Más de la sede {s.corto}</h4>
-          <div class:list={["sede__mosaico", { "sede__mosaico--pocos": s.galeria.length + s.videos.length + (s.cochera ? 1 : 0) < 4 }]}>
-            {s.videos.map((v) => <Video nombre={v} texto={textoVideo[v] ?? 'Recorrido'} class="mosaico__video" />)}
-            {s.galeria.map((f) => <BotonFoto nombre={f} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 45vw, 20vw" />)}
-            {s.cochera && <p class="mosaico__cochera"><strong>{cochera.nombre}</strong>{s.cochera.lugar}</p>}
+          <div class="tapiz" data-tapiz="grande">
+            {s.videos.map((v) => <div class="tapiz__pieza" style="--r: .5625"><Video nombre={v} texto={textoVideo[v] ?? 'Recorrido'} /></div>)}
+            {s.galeria.map((f) => <div class="tapiz__pieza" style={`--r: ${proporcion(f)}`}><BotonFoto nombre={f} grupo={`sede-${s.id}`} sizes="(max-width: 899px) 60vw, 28vw" cortina={false} /></div>)}
+            {s.cochera && <div class="tapiz__pieza" style="--r: .75"><p class="mosaico__cochera"><strong>{cochera.nombre}</strong>{s.cochera.lugar}</p></div>}
           </div>
         </div>
       )}

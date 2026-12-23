@@ -12,12 +12,15 @@ const fuente = (f) => 'data:font/woff2;base64,' + fs.readFileSync(path.resolve('
 const encuadre = { moquegua: '50% 57%', libertad: '50% 94%', urquieta: '50% 86%' };
 const logo = `<svg viewBox="0 0 1285 418" fill="currentColor" aria-hidden="true"><path d="M0 418 306 114l93 91-56 59-37-37L115 418Z"/><path d="M333 418V310L645 0l310 310v108h-78v-76L644 114 413 342v76Z"/><path d="m888 205 93-91 304 304h-108L984 224l-43 36Z"/><path d="M593 217h43v43h-43ZM648 217h43v43h-43ZM593 271h43v43h-43ZM648 271h43v43h-43Z"/></svg>`;
 
+// El degradado va como imagen: algunos lectores de PDF pintan de rosado los degradados con transparencia.
+const velo = 'data:image/png;base64,' + (await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="400"><linearGradient id="g" x2="0" y2="1"><stop stop-color="#151c25" stop-opacity="0"/><stop offset="1" stop-color="#151c25" stop-opacity=".93"/></linearGradient><rect width="8" height="400" fill="url(#g)"/></svg>')).png().toBuffer()).toString('base64');
+
 const paginas = [];
 for (const s of sedes) {
   const fachada = await preparar(s.fachada, 1100);
   const filas = [];
   for (const h of s.habitaciones) {
-    const m = h.fotos[0] ?? h.video;
+    const m = h.fotos[0] ?? h.videos?.[0];
     filas.push(`<li>${m ? `<img src="${await preparar(m, 420)}" alt="">` : '<span class="sinfoto">' + logo + '</span>'}
       <div><strong>${h.nombre}</strong>${[h.cama, h.capacidad].filter(Boolean).length ? `<small>${[h.cama, h.capacidad].filter(Boolean).join(', ')}</small>` : ''}</div>
       <p class="precio"><small>S/</small>${h.precio}<span>por noche</span></p></li>`);
@@ -46,7 +49,7 @@ header p { color: #e2b98f; }
 .marca svg { width: 15mm; color: #e2b98f; }
 .portada { position: relative; background: #151c25; }
 .portada img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: .92; }
-.titulo { position: absolute; inset: auto 0 0; padding: 18mm 14mm 7mm; background: linear-gradient(transparent, #151c25ee); color: #fff; }
+.titulo { position: absolute; inset: auto 0 0; padding: 18mm 14mm 7mm; background: url(${velo}) 0 0 / 100% 100%; color: #fff; }
 .nombre-marca { color: #e2b98f; font-weight: 600; font-size: 10pt; }
 h1 { font-weight: 320; font-size: 29pt; letter-spacing: -.03em; line-height: 1.05; margin: 1.5mm 0 1.5mm; }
 .ref { font-size: 10.5pt; color: #e4e8eb; }

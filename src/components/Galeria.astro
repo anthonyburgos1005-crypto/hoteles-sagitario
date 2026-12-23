@@ -1,0 +1,29 @@
+---
+// Las fotos más bonitas de las tres sedes, en filas completas y sin recortes.
+// Se filtra por sede; al tocar una foto se abre el visor con las que están a la vista.
+import BotonFoto from './BotonFoto.astro';
+import { galeria, sedes } from '../config/hotel.js';
+const fotos = import.meta.glob('../assets/fotos/*.jpg', { eager: true });
+const r = (n) => { const i = fotos[`../assets/fotos/${n}.jpg`].default; return (i.width / i.height).toFixed(4); };
+const corto = Object.fromEntries(sedes.map((s) => [s.id, s.corto]));
+---
+<section class="seccion galeria" id="galeria">
+  <div class="contenedor">
+    <div class="galeria__cabeza">
+      <h2 data-titulo>Mira dónde vas a dormir</h2>
+      <div class="galeria__filtros" role="group" aria-label="Filtrar la galería por sede" data-filtros data-entra>
+        <button type="button" aria-pressed="true" data-filtro="">Todas</button>
+        {sedes.map((s) => <button type="button" aria-pressed="false" data-filtro={s.id}>{s.corto.replace('Mariano Lino ', '')}</button>)}
+      </div>
+    </div>
+    <div class="tapiz" data-tapiz data-galeria>
+      {galeria.map(([n, sede, nombre]) => (
+        <figure class="tapiz__pieza" style={`--r: ${r(n)}`} data-de={sede}>
+          <BotonFoto nombre={n} grupo="galeria" sizes={+r(n) > 1 ? '(max-width: 700px) 92vw, 40vw' : '(max-width: 700px) 46vw, 24vw'} cortina={false} />
+          <figcaption><strong>{nombre}</strong> <span>{corto[sede].replace('Mariano Lino ', '')}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="oculto" aria-live="polite" data-galeria-aviso></p>
+  </div>
+</section>

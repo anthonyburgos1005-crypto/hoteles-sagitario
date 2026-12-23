@@ -11,9 +11,10 @@ import { iniciarSedes } from './sedes.js';
 import { iniciarVideos } from './videos.js';
 import { iniciarUbicacion } from './ubicacion.js';
 import { iniciarEscenas } from './escenas.js';
+import { iniciarGaleria } from './galeria.js';
 
 // Lo esencial primero: si una animación fallara, la web sigue funcionando.
-for (const iniciar of [iniciarMedicion, iniciarSedes, iniciarEscenas, iniciarUbicacion, iniciarVideos, iniciarFormularios, iniciarEstadias, iniciarVisor, iniciarNavegacion, iniciarMotivos, () => perfil() && ponerPerfil(perfil()), iniciarAnimaciones, iniciarEntrada]) {
+for (const iniciar of [iniciarMedicion, iniciarSedes, iniciarGaleria, iniciarEscenas, iniciarUbicacion, iniciarVideos, iniciarFormularios, iniciarEstadias, iniciarVisor, iniciarNavegacion, iniciarMotivos, () => perfil() && ponerPerfil(perfil()), iniciarAnimaciones, iniciarEntrada]) {
   try { iniciar(); } catch (e) { console.error(e); }
 }
 window.webLista = true;

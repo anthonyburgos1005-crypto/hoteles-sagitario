@@ -13,7 +13,7 @@ export function iniciarVisor() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-visor]'); if (!a || e.ctrlKey || e.metaKey) return;
     e.preventDefault(); origen = a;
-    grupo = [...document.querySelectorAll(`[data-visor="${a.dataset.visor}"]`)]; i = grupo.indexOf(a);
+    grupo = [...document.querySelectorAll(`[data-visor="${a.dataset.visor}"]`)].filter((x) => !x.closest('[hidden]')); i = grupo.indexOf(a);
     d.classList.toggle('visor--una', grupo.length < 2); d.showModal(); document.documentElement.classList.add('quieta'); mostrar();
   });
   q('[data-visor-ant]').onclick = () => mostrar(-1);
